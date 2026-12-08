@@ -574,7 +574,7 @@
 <div id="page-tariffs" class="page">
     <div class="card" style="padding-bottom: 10px;">
         <h2>Тарифы МегаФон (Москва)</h2>
-        <div class="version-badge">Версия 1.4.0 • Актуально на 08.12.2026</div>
+        <div class="version-badge">Версия 1.4.1 • Актуально на 08.12.2026</div>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
                 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -1007,7 +1007,7 @@ function openBanner(mode, months, fee) {
         bSub.style.display = 'inline-block';
         bSub.textContent = 'Тарифное предложение';
         const clientTariffName = mskTariff.bannerName || mskTariff.name;
-        bTitle.textContent = 'Тариф «' + clientTariffName + '»';
+        bTitle.textContent = '📱 «' + clientTariffName + '»';
         document.getElementById('bGb').textContent = mskTariff.gb;
         document.getElementById('bMin').textContent = mskTariff.min;
         document.getElementById('bSms').textContent = mskTariff.sms;

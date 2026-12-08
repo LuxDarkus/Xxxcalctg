@@ -223,6 +223,20 @@
         }
         .clone-res { background: #ecfdf5; border-color: #a7f3d0; font-size: 16px; }
 
+        .clone-accordion {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font: inherit;
+        }
+        .clone-accordion span { font-size: 20px; line-height: 1; }
+        .clone-optional-panel[hidden] { display: none; }
+
+
         .no-ab-box {
             background: #ffffff;
             border: 1.5px solid #fecaca;
@@ -569,6 +583,9 @@
             pointer-events: none;
             padding: 2px 0;
         }
+        .transfer-page-header { padding: 14px 20px; margin-bottom: 16px; }
+        .transfer-page-header h1 { margin: 0; text-align: center; font-size: 24px; line-height: 1.25; }
+
         .green-banner-theme {
             background: linear-gradient(145deg, #064e3b 0%, #047857 55%, #34d399 100%) !important;
         }
@@ -592,19 +609,32 @@
 </head>
 <body>
 
-<div id="page-clone" class="page active">
+<div id="page-clone" class="page">
+    <div class="card transfer-page-header">
+        <h1 class="megafon-header-strip">Перенос Тарифа</h1>
+    </div>
+
     <div class="card">
-        <h2 class="megafon-header-strip">Клон (-20%)</h2>
+        <h2>Калькулятор абонементов</h2>
+        <input type="number" id="fee" placeholder="Цена тарифа / абон. плата (₽)" oninput="onManualFeeInput()">
+        <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
+    </div>
+
+    <div class="card">
+        <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
+            Дополнительная функция: Клон (-20%) <span id="cloneAccordionArrow" aria-hidden="true">＋</span>
+        </button>
+        <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
         <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
         
         <div class="pkg-grid">
             <div class="pkg-box">
-                <input type="number" id="cloneMin" placeholder="Минуты" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
+                <input type="number" id="cloneMin" placeholder="Минуты" value="2000" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
                 <span class="pkg-limit-note">Максимум 2000 мин.</span>
             </div>
             <div class="pkg-box">
-                <input type="number" id="cloneGb" placeholder="ГБ интернета" max="300" oninput="enforceLimit(this, 300, 'Максимум 300 ГБ (или Безлимит)')">
-                <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
+                <input type="number" id="cloneGb" placeholder="ГБ интернета" max="300" disabled oninput="enforceLimit(this, 300, 'Максимум 300 ГБ (или Безлимит)')">
+                <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" checked onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
             </div>
         </div>
 
@@ -641,17 +671,11 @@
         </div>
 
         <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
-        <div id="cloneOutput" class="result clone-res">Введите сумму для расчета -20%</div>
-    </div>
-
-    <div class="card">
-        <h2>Калькулятор абонемента</h2>
-        <input type="number" id="fee" placeholder="Абон. плата (мин. 400 ₽)" oninput="onManualFeeInput()">
-        <div id="outputClone" class="result">Введите сумму выше для расчета</div>
+        <div id="cloneOutput" class="result clone-res">Введите исходную цену для расчета клона (-20%)</div>
+        </div>
     </div>
 </div>
-
-<div id="page-tariffs" class="page">
+<div id="page-tariffs" class="page active">
     <div class="card" style="padding-bottom: 10px;">
         <h2 class="megafon-header-strip">Тарифы МегаФон</h2>
         <div class="tariff-grid" id="tariffGrid">
@@ -733,7 +757,7 @@
         <div class="yota-plan-grid">
             <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
                 <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 3 месяца</span><span class="yota-plan-price">1 793 ₽</span></div>
-                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
+                <div class="yota-plan-specs">100 ми��ут • 50 ГБ</div>
             </button>
             <button class="yota-plan-btn" onclick="selectYotaPlan(this, 6)">
                 <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 6 месяцев</span><span class="yota-plan-price">3 083 ₽</span></div>
@@ -745,20 +769,20 @@
             </button>
             <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
                 <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
-                <div class="yota-plan-specs">800 минут • Безлимитный интернет • Б��злимитные SMS</div>
+                <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
             </button>
         </div>
     </div>
 </div>
 
 <nav class="bottom-nav">
-    <div class="nav-item active" id="nav-clone" onclick="switchTab('clone')">
+    <div class="nav-item" id="nav-clone" onclick="switchTab('clone')">
         <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c-1.1 0-2-.9-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
-        <span>Клон (-20%)</span>
+        <span>Перенос Тарифа</span>
     </div>
-    <div class="nav-item" id="nav-tariffs" onclick="switchTab('tariffs')">
+    <div class="nav-item active" id="nav-tariffs" onclick="switchTab('tariffs')">
         <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div>
-        <span>Тарифы МФ</span>
+        <span>МегаФон</span>
     </div>
 
     <div class="nav-item" id="nav-yota" onclick="switchTab('yota')">
@@ -886,11 +910,20 @@ function setCloneInetSpeed(spd) {
     calcManual();
 }
 
+function toggleCloneOptional() {
+    const panel = document.getElementById('cloneOptionalPanel');
+    const button = document.getElementById('cloneAccordionBtn');
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    panel.hidden = expanded;
+    button.setAttribute('aria-expanded', String(!expanded));
+    document.getElementById('cloneAccordionArrow').textContent = expanded ? '＋' : '−';
+}
+
 function calcClone() {
     const base = parseFloat(document.getElementById('baseFee').value);
     const out = document.getElementById('cloneOutput');
     if (!base || base <= 0) {
-        out.innerHTML = 'Введите сумму для расчета -20%';
+        out.innerHTML = 'Введите исходную цену для расчета клона (-20%)';
         return;
     }
     const rawDisc = Math.round(base * 0.8);
@@ -906,7 +939,7 @@ function calcClone() {
 
 function onManualFeeInput() {
     document.getElementById('baseFee').value = '';
-    document.getElementById('cloneOutput').innerHTML = 'Введите сумму для расчета -20%';
+    document.getElementById('cloneOutput').innerHTML = 'Введите исходную цену для расчета клона (-20%)';
     calcManual();
 }
 
@@ -992,7 +1025,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     plans.forEach(p => {
         const mPrice = roundMega(fee * p.d);
         const monthlyAb = mPrice + opts.msMonthly;
-        const total = monthlyAb * p.m;
+        const total = roundMega((fee * p.m * p.d) + 150) + (opts.msMonthly * p.m);
         const save = Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
 
         const monthlyWithAll = monthlyAb + opts.inetMonthlyNow;
@@ -1138,8 +1171,8 @@ function openBanner(mode, months, fee) {
         bSub.style.display = 'none';
         bTitle.textContent = 'Персональный';
         const unlim = document.getElementById('cloneGbUnlim').checked;
-        const gbVal = document.getElementById('cloneGb').value || '50';
-        const minVal = document.getElementById('cloneMin').value || '500';
+        const gbVal = document.getElementById('cloneGb').value || 'Безлимитный';
+        const minVal = document.getElementById('cloneMin').value || '2000';
         document.getElementById('bGb').textContent = unlim ? 'Безлимитный' : gbVal + ' ГБ';
         document.getElementById('bMin').textContent = minVal;
         document.getElementById('bSms').textContent = '100';
@@ -1204,7 +1237,7 @@ function openBanner(mode, months, fee) {
         const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
         const mPrice = roundMega(fee * discMap[months]);
         const monthlyAb = mPrice + opts.msMonthly;
-        const total = monthlyAb * months;
+        const total = roundMega((fee * months * discMap[months]) + 150) + (opts.msMonthly * months);
         const save = Math.max(0, (baseCompare * months) - (mPrice * months));
 
         bPriceLbl.style.display = 'block';

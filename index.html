@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Калькулятор абонементов — Москва</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 16px 16px 88px 16px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        .page { display: none; max-width: 420px; margin: 0 auto; }
+        .page.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 16px;
+        }
+        h2 { margin: 0 0 14px 0; font-size: 18px; text-align: center; color: #0f172a; font-weight: 600; }
+        
+        .version-badge {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 4px 10px;
+            margin: -6px auto 14px auto;
+            display: block;
+            width: fit-content;
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 13px;
+            font-size: 17px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #fff;
+        }
+        input[type="number"]:focus { border-color: #059669; }
+        input[type="number"]:disabled { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+
+        .pkg-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .pkg-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pkg-box input[type="number"] {
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .pkg-limit-note {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .chk-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            user-select: none;
+        }
+        .chk-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #059669;
+            margin: 0;
+        }
+
+        .ms-toggle-box {
+            background: #f5f3ff;
+            border: 1.5px solid #ddd6fe;
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+        .ms-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ms-toggle-box input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: #7c3aed;
+            margin: 0;
+            cursor: pointer;
+        }
+        .ms-toggle-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #5b21b6;
+        }
+        .ms-toggle-sub {
+            font-size: 11px;
+            color: #7c3aed;
+            font-weight: 500;
+        }
+
+        .inet-toggle-box {
+            background: #eff6ff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+        }
+        .inet-toggle-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .inet-toggle-head input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: #2563eb;
+            margin: 0;
+            cursor: pointer;
+        }
+        .inet-toggle-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        .inet-toggle-sub {
+            font-size: 11px;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+        .inet-sub-panel {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #93c5fd;
+        }
+        .speed-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .spd-btn {
+            background: #fff;
+            border: 1.5px solid #93c5fd;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .spd-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        .limit-toast {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .sms-fixed-note {
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .clone-res { background: #ecfdf5; border-color: #a7f3d0; font-size: 16px; }
+
+        .no-ab-box {
+            background: #ffffff;
+            border: 1.5px solid #fecaca;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+        .no-ab-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #991b1b;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .no-ab-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .no-ab-ap {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+
+        .ab-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #1e40af;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+        }
+        
+        .res-block {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .res-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .res-main-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+        .price { font-weight: 700; color: #1d4ed8; font-size: 18px; white-space: nowrap; }
+        .sub-sum { font-size: 14px; color: #475569; font-weight: 500; }
+        .start-price { font-weight: 700; color: #dc2626; font-size: 18px; white-space: nowrap; }
+        .monthly-price { font-weight: 700; color: #059669; font-size: 15px; white-space: nowrap; }
+        .clone-price { font-weight: 700; color: #059669; font-size: 17px; white-space: nowrap; }
+        
+        .save-badge {
+            display: block;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        .warn-min { color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 6px; line-height: 1.4; }
+
+        .banner-trigger-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .banner-trigger-btn.red-btn { background: #dc2626; }
+
+        .tariff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .tariff-btn {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.15s;
+        }
+        .tariff-btn.selected { background: #ecfdf5; border-color: #059669; }
+        .tariff-btn.ms-highlight { border: 2px solid #8b5cf6; }
+        .tariff-btn.ms-highlight.selected { background: #f5f3ff; border-color: #7c3aed; }
+        .ms-tag {
+            display: inline-block;
+            background: #f3e8ff;
+            color: #6d28d9;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            margin-top: 6px;
+            width: fit-content;
+        }
+        .t-name { font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 3px; }
+        .t-price { font-size: 15px; font-weight: 700; color: #059669; }
+        .tariff-btn.ms-highlight .t-price { color: #7c3aed; }
+        .t-specs { font-size: 11px; color: #64748b; margin-top: 3px; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            cursor: pointer;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .nav-pill {
+            padding: 4px 20px;
+            border-radius: 20px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-item.active { color: #059669; font-weight: 700; }
+        .nav-item.active .nav-pill { background: #d1fae5; color: #065f46; }
+        .nav-icon { width: 22px; height: 22px; fill: currentColor; }
+
+        .banner-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(145deg, #00b956 0%, #008a3e 55%, #5b21b6 100%);
+            z-index: 9999;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            color: #ffffff;
+            overflow-y: auto;
+        }
+        .banner-overlay.open { display: flex; }
+        .banner-close-stealth {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.65);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 10000;
+        }
+        .banner-card {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 24px;
+            padding: 24px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+            margin: auto 0;
+            text-align: center;
+        }
+        .b-subtitle {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #059669;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .b-title { font-size: 24px; font-weight: 800; color: #0f172a; margin: 0 0 14px 0; }
+        .b-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .b-spec-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .b-spec-val { font-size: 14px; font-weight: 800; color: #059669; margin-bottom: 2px; word-break: break-word; }
+        .b-spec-lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+        .b-extra-badge {
+            background: #f3e8ff;
+            color: #6d28d9;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        .b-inet-box {
+            background: #eff6ff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .b-inet-head {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e40af;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .b-inet-promo {
+            display: inline-block;
+            background: #fef08a;
+            color: #854d0e;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 7px;
+            margin-top: 6px;
+        }
+        .b-price-box {
+            background: #f1f5f9;
+            border-radius: 18px;
+            padding: 16px 12px;
+            margin-bottom: 12px;
+        }
+        .b-price-label { font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 4px; }
+        .b-price-main { font-size: 32px; font-weight: 900; color: #0f172a; line-height: 1.15; }
+        .b-price-sub { font-size: 14px; color: #475569; margin-top: 8px; font-weight: 600; line-height: 1.45; }
+        .b-save-box {
+            background: #dcfce7;
+            border: 1.5px solid #86efac;
+            color: #15803d;
+            border-radius: 14px;
+            padding: 11px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-clone" class="page active">
+    <div class="card">
+        <h2>Клон (-20%)</h2>
+        <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
+        
+        <div class="pkg-grid">
+            <div class="pkg-box">
+                <input type="number" id="cloneMin" placeholder="Минуты" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
+                <span class="pkg-limit-note">Максимум 2000 мин.</span>
+            </div>
+            <div class="pkg-box">
+                <input type="number" id="cloneGb" placeholder="ГБ интернета" max="300" oninput="enforceLimit(this, 300, 'Максимум 300 ГБ (или Безлимит)')">
+                <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
+            </div>
+        </div>
+
+        <div id="limitToast" class="limit-toast"></div>
+
+        <label class="ms-toggle-box" for="cloneMsCheck">
+            <div class="ms-toggle-left">
+                <input type="checkbox" id="cloneMsCheck" onchange="calcManual()">
+                <div>
+                    <div class="ms-toggle-title">С МегаСемьёй</div>
+                    <div class="ms-toggle-sub">+100 ₽ к старту / +300 ₽ в месяц</div>
+                </div>
+            </div>
+        </label>
+
+        <div class="inet-toggle-box">
+            <label class="inet-toggle-head" for="cloneInetCheck">
+                <input type="checkbox" id="cloneInetCheck" onchange="toggleCloneInet()">
+                <div>
+                    <div class="inet-toggle-title">Добавить домашний интернет</div>
+                    <div class="inet-toggle-sub">490 ₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
+                </div>
+            </label>
+            <div class="inet-sub-panel" id="cloneInetPanel">
+                <div class="speed-btns">
+                    <button type="button" class="spd-btn active" id="cloneSpd100" onclick="setCloneInetSpeed(100)">100 Мбит/с (490 ₽)</button>
+                    <button type="button" class="spd-btn" id="cloneSpd500" onclick="setCloneInetSpeed(500)">500 Мбит/с (590 ₽)</button>
+                </div>
+                <label class="chk-label" style="color:#1e40af;">
+                    <input type="checkbox" id="cloneInetPromo3" style="accent-color:#2563eb;" onchange="calcManual()">
+                    🎁 Первые 3 месяца бесплатно
+                </label>
+            </div>
+        </div>
+
+        <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
+        <div id="cloneOutput" class="result clone-res">Введите сумму для расчета -20%</div>
+    </div>
+
+    <div class="card">
+        <h2>Калькулятор абонемента</h2>
+        <input type="number" id="fee" placeholder="Абон. плата (мин. 400 ₽)" oninput="onManualFeeInput()">
+        <div id="outputClone" class="result">Введите сумму выше для расчета</div>
+    </div>
+</div>
+
+<div id="page-tariffs" class="page">
+    <div class="card" style="padding-bottom: 10px;">
+        <h2>Тарифы МегаФон (Москва)</h2>
+        <div class="version-badge">Версия 1.4.0 • Актуально на 08.12.2026</div>
+        <div class="tariff-grid" id="tariffGrid">
+            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
+                <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 500 мин • 100 SMS</div></div>
+                <span class="ms-tag">МегаСемья</span>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум', 550)">
+                <div><div class="t-name">Ми��имум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 9 МегаСил</div></div>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум +', 650)">
+                <div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин • 9 МегаСил</div></div>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Максимум', 800)">
+                <div><div class="t-name">Максимум</div><div class="t-price">800 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 800 мин • 9 МегаСил</div></div>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Оптимальный', 950)">
+                <div><div class="t-name">Оптимальный</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1500 мин</div></div>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Безлимит +', 950)">
+                <div><div class="t-name">Безлимит +</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 800 мин</div></div>
+            </button>
+            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Продвинутый', 1000)">
+                <div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2000 мин</div></div>
+            </button>
+            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
+                <div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин</div></div>
+                <span class="ms-tag">МегаСемья (1 беспл.)</span>
+            </button>
+            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'ВИП +', 1600)">
+                <div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин</div></div>
+                <span class="ms-tag">МегаСемья (2 беспл.)</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 id="selectedTariffTitle">Расчет по тарифу</h2>
+
+        <label class="ms-toggle-box" id="tariffMsBox" for="tariffMsCheck" style="display: none;">
+            <div class="ms-toggle-left">
+                <input type="checkbox" id="tariffMsCheck" onchange="recalcMsk()">
+                <div>
+                    <div class="ms-toggle-title">С МегаСемьёй</div>
+                    <div class="ms-toggle-sub" id="tariffMsSub">+100 ₽ к старту / +300 ₽ в месяц</div>
+                </div>
+            </div>
+        </label>
+
+        <div class="inet-toggle-box" id="tariffInetBox" style="display: none;">
+            <label class="inet-toggle-head" for="tariffInetCheck">
+                <input type="checkbox" id="tariffInetCheck" onchange="toggleMoscowInet()">
+                <div>
+                    <div class="inet-toggle-title">Добавить домашний интернет</div>
+                    <div class="inet-toggle-sub" id="tariffInetSub">Спеццена к тарифу</div>
+                </div>
+            </label>
+            <div class="inet-sub-panel" id="tariffInetPanel">
+                <div class="speed-btns">
+                    <button type="button" class="spd-btn active" id="mskSpd100" onclick="setMoscowInetSpeed(100)">100 Мбит/с</button>
+                    <button type="button" class="spd-btn" id="mskSpd500" onclick="setMoscowInetSpeed(500)">500 Мбит/с</button>
+                </div>
+                <label class="chk-label" style="color:#1e40af;">
+                    <input type="checkbox" id="tariffInetPromo3" style="accent-color:#2563eb;" onchange="recalcMsk()">
+                    🎁 Первые 3 месяца бесплатно
+                </label>
+            </div>
+        </div>
+
+        <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <div class="nav-item active" id="nav-clone" onclick="switchTab('clone')">
+        <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c-1.1 0-2-.9-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+        <span>Клон (-20%)</span>
+    </div>
+    <div class="nav-item" id="nav-tariffs" onclick="switchTab('tariffs')">
+        <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div>
+        <span>Тарифы МСК</span>
+    </div>
+</nav>
+
+<div id="clientBanner" class="banner-overlay">
+    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
+    <div class="banner-card">
+        <div class="b-subtitle" id="bSubtitle" style="display: none;"></div>
+        <h1 class="b-title" id="bTitle">Персональный</h1>
+
+        <div class="b-specs-grid" id="bSpecsGrid">
+            <div class="b-spec-item"><div class="b-spec-val" id="bGb">—</div><div class="b-spec-lbl">Интернет</div></div>
+            <div class="b-spec-item"><div class="b-spec-val" id="bMin">—</div><div class="b-spec-lbl">Минуты</div></div>
+            <div class="b-spec-item"><div class="b-spec-val" id="bSms">100</div><div class="b-spec-lbl">SMS</div></div>
+        </div>
+
+        <div id="bExtra" class="b-extra-badge" style="display: none;"></div>
+
+        <div id="bInetBox" class="b-inet-box" style="display: none;">
+            <div class="b-inet-head">
+                <span id="bInetTitle">🌐 Дом. интернет 100 Мбит/с</span>
+                <span id="bInetPrice">490 ₽/мес</span>
+            </div>
+            <div id="bInetPromo" class="b-inet-promo" style="display: none;">🎁 Первые 3 месяца бесплатно (0 ₽)</div>
+        </div>
+
+        <div class="b-price-box" id="bPriceBox">
+            <div class="b-price-label" id="bPriceLabel" style="display: none;"></div>
+            <div class="b-price-main" id="bPriceMain">0 ₽ / 30 дней</div>
+            <div class="b-price-sub" id="bPriceSub"></div>
+        </div>
+
+        <div id="bSaveBox" class="b-save-box" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    if (tg.setHeaderColor) tg.setHeaderColor('#f1f5f9');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#f1f5f9');
+    if (tg.BackButton) {
+        tg.BackButton.onClick(function() {
+            closeBanner();
+        });
+    }
+}
+
+const moscowTariffsData = {
+    'МП5': { bannerName: 'Для развлечений', gb: '50 ГБ', min: '500', sms: '100', inet100: 490, inet500: 590, msCost: 300, msFreeCount: 0 },
+    'Минимум': { gb: '10 ГБ', min: '200', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Минимум +': { gb: '50 ГБ', min: '400', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Максимум': { gb: '50 ГБ', min: '800', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 1 },
+    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 }
+};
+
+let cloneInetSpeed = 100;
+let mskTariff = null, mskInetSpeed = 100;
+let toastTimer = null;
+
+function roundMega(val) {
+    let v = Math.ceil(val);
+    let rem = v % 100;
+    if (rem === 0) return v;
+    if (rem <= 50) return (v - rem) + 50;
+    return (v - rem) + 100;
+}
+
+function showLimitToast(msg) {
+    const el = document.getElementById('limitToast');
+    el.textContent = '⚠️ ' + msg;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function enforceLimit(inp, maxVal, msg) {
+    if (inp.value === '') return;
+    let val = parseInt(inp.value);
+    if (val > maxVal) {
+        inp.value = maxVal;
+        showLimitToast(msg);
+    } else if (val < 0) {
+        inp.value = 0;
+    }
+}
+
+function switchTab(tab) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + tab).classList.add('active');
+    document.getElementById('nav-' + tab).classList.add('active');
+}
+
+function toggleUnlim(inpId, chkId) {
+    const inp = document.getElementById(inpId);
+    const chk = document.getElementById(chkId).checked;
+    inp.disabled = chk;
+    if (chk) inp.value = '';
+}
+
+function toggleCloneInet() {
+    const on = document.getElementById('cloneInetCheck').checked;
+    document.getElementById('cloneInetPanel').style.display = on ? 'block' : 'none';
+    calcManual();
+}
+
+function setCloneInetSpeed(spd) {
+    cloneInetSpeed = spd;
+    document.getElementById('cloneSpd100').classList.toggle('active', spd === 100);
+    document.getElementById('cloneSpd500').classList.toggle('active', spd === 500);
+    calcManual();
+}
+
+function calcClone() {
+    const base = parseFloat(document.getElementById('baseFee').value);
+    const out = document.getElementById('cloneOutput');
+    if (!base || base <= 0) {
+        out.innerHTML = 'Введите сумму для расчета -20%';
+        return;
+    }
+    const rawDisc = Math.round(base * 0.8);
+    const disc = Math.max(400, rawDisc);
+    const save = Math.max(0, Math.round(base - disc));
+    document.getElementById('fee').value = disc;
+
+    let minNote = rawDisc < 400 ? `<div style="font-size:12px; color:#64748b; margin-top:4px;">Минимальная цена клона: 400 ₽/мес</div>` : '';
+    out.innerHTML = `<div class="res-main-line"><span>Цена Клона (-20%):</span><span class="clone-price">${disc} ₽/мес</span></div>
+        <span class="save-badge">Выгода на связи: ${save} ₽/мес</span>${minNote}`;
+    calcManual();
+}
+
+function onManualFeeInput() {
+    document.getElementById('baseFee').value = '';
+    document.getElementById('cloneOutput').innerHTML = 'Введите сумму для расчета -20%';
+    calcManual();
+}
+
+function getOptionsState(mode) {
+    if (mode === 'clone') {
+        const msOn = document.getElementById('cloneMsCheck').checked;
+        const inetOn = document.getElementById('cloneInetCheck').checked;
+        const inetPrice = inetOn ? (cloneInetSpeed === 100 ? 490 : 590) : 0;
+        const inetPromo = inetOn && document.getElementById('cloneInetPromo3').checked;
+        return {
+            msOn,
+            msMonthly: msOn ? 300 : 0,
+            msFreeCount: 0,
+            inetOn,
+            inetPrice,
+            inetPromo,
+            inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
+        };
+    } else {
+        const msOn = document.getElementById('tariffMsCheck').checked;
+        const inetOn = document.getElementById('tariffInetCheck').checked;
+        const inetPrice = inetOn ? (mskInetSpeed === 100 ? mskTariff.inet100 : mskTariff.inet500) : 0;
+        const inetPromo = inetOn && document.getElementById('tariffInetPromo3').checked;
+        return {
+            msOn,
+            msMonthly: msOn ? mskTariff.msCost : 0,
+            msFreeCount: mskTariff.msFreeCount,
+            inetOn,
+            inetPrice,
+            inetPromo,
+            inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
+        };
+    }
+}
+
+function buildAbonementHtml(fee, mode, refBaseFee) {
+    if (!fee || fee <= 0) return 'Введите сумму выше для расчета';
+
+    const opts = getOptionsState(mode);
+    const msSimOnce = opts.msOn ? 100 : 0;
+    const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
+    const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
+
+    let partsList = ['50% АП + 150 ₽ актив.'];
+    if (opts.msOn) {
+        partsList.push(opts.msMonthly > 0 ? `+ ${opts.msMonthly} ₽ МС + 100 ₽ SIM` : '+ 100 ₽ SIM');
+    }
+    if (opts.inetOn && !opts.inetPromo) {
+        partsList.push(`+ ${opts.inetPrice} ₽ ДИ`);
+    }
+
+    let monthBreakdown = [`${fee} ₽ тариф`];
+    if (opts.msOn) {
+        monthBreakdown.push(opts.msMonthly > 0 ? `${opts.msMonthly} ₽ МС` : 'МС беспл.');
+    }
+    if (opts.inetOn) {
+        monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
+    }
+
+    let promoLine = (opts.inetOn && opts.inetPromo)
+        ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${fee + opts.msMonthly + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
+        : '';
+
+    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (помесячно)</div>
+        <div class="no-ab-row"><span>1-й месяц (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
+        <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
+        <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${monthBreakdown.join(' + ')}</div>
+        ${promoLine}
+        <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button></div>`;
+
+    if (fee < 400) {
+        return html + `<div class="warn-min">⚠️ Минимальная цена клона и абонемента — 400 ₽/мес.</div>`;
+    }
+
+    const baseCompare = (refBaseFee && refBaseFee > fee) ? refBaseFee : fee;
+
+    html += `<div class="ab-section-title">Абонементы со скидкой</div>`;
+    const plans = [
+        { m: 3, d: 0.90, lbl: '3 месяца (-10%)' },
+        { m: 6, d: 0.85, lbl: '6 месяцев (-15%)' },
+        { m: 12, d: 0.80, lbl: '12 месяцев (-20%)' }
+    ];
+    plans.forEach(p => {
+        const mPrice = roundMega(fee * p.d);
+        const monthlyAb = mPrice + opts.msMonthly;
+        const total = monthlyAb * p.m;
+        const save = Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
+
+        const monthlyWithAll = monthlyAb + opts.inetMonthlyNow;
+        let abBreakdown = [`${mPrice} ₽ тариф`];
+        if (opts.msOn) {
+            abBreakdown.push(opts.msMonthly > 0 ? `${opts.msMonthly} ₽ МС` : 'МС беспл.');
+        }
+        if (opts.inetOn) {
+            abBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
+        }
+        let abPromoLine = (opts.inetOn && opts.inetPromo)
+            ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
+            : '';
+
+        html += `<div class="res-block">
+            <div class="res-main-line"><b>${p.lbl}</b><span class="price">${total} ₽</span></div>
+            <div class="sub-sum" style="margin-bottom:${abPromoLine ? '2px' : '6px'};">Выходит <b>${monthlyWithAll} ₽/мес</b> (${abBreakdown.join(' + ')})</div>
+            ${abPromoLine}
+            <span class="save-badge">Общая выгода: ${save} ₽</span>
+            <button class="banner-trigger-btn" onclick="openBanner('${mode}', ${p.m}, ${fee})">Показать баннер (${p.m} мес.)</button>
+        </div>`;
+    });
+    return html;
+}
+
+function calcManual() {
+    const fee = parseFloat(document.getElementById('fee').value);
+    const baseFee = parseFloat(document.getElementById('baseFee').value) || 0;
+    document.getElementById('outputClone').innerHTML = buildAbonementHtml(fee, 'clone', baseFee);
+}
+
+function selectMoscowTariff(btn, name, price) {
+    document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    mskTariff = { name, price, ...moscowTariffsData[name] };
+    document.getElementById('selectedTariffTitle').textContent = 'Тариф «' + name + '»';
+
+    const msBox = document.getElementById('tariffMsBox');
+    const msSub = document.getElementById('tariffMsSub');
+    const canMs = (name === 'МП5' || name === 'Семейный +' || name === 'ВИП +');
+    msBox.style.display = canMs ? 'flex' : 'none';
+    if (!canMs) {
+        document.getElementById('tariffMsCheck').checked = false;
+    } else {
+        if (mskTariff.msFreeCount === 1) {
+            msSub.textContent = '1 участник бесплатно • +100 ₽ SIM при старте';
+        } else if (mskTariff.msFreeCount === 2) {
+            msSub.textContent = 'До 2 участников бесплатно • +100 ₽ SIM при старте';
+        } else {
+            msSub.textContent = '+100 ₽ к старту / +300 ₽ в месяц';
+        }
+    }
+
+    document.getElementById('tariffInetBox').style.display = 'block';
+    document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
+    document.getElementById('mskSpd100').textContent = `100 Мбит/с (${mskTariff.inet100} ₽)`;
+    document.getElementById('mskSpd500').textContent = `500 Мбит/с (${mskTariff.inet500} ₽)`;
+
+    recalcMsk();
+}
+
+function toggleMoscowInet() {
+    const on = document.getElementById('tariffInetCheck').checked;
+    document.getElementById('tariffInetPanel').style.display = on ? 'block' : 'none';
+    recalcMsk();
+}
+
+function setMoscowInetSpeed(spd) {
+    mskInetSpeed = spd;
+    document.getElementById('mskSpd100').classList.toggle('active', spd === 100);
+    document.getElementById('mskSpd500').classList.toggle('active', spd === 500);
+    recalcMsk();
+}
+
+function recalcMsk() {
+    if (!mskTariff) return;
+    document.getElementById('outputTariff').innerHTML = buildAbonementHtml(mskTariff.price, 'msk', mskTariff.price);
+}
+
+function openBanner(mode, months, fee) {
+    const bSub = document.getElementById('bSubtitle');
+    const bTitle = document.getElementById('bTitle');
+    const bSpecs = document.getElementById('bSpecsGrid');
+    const bExtra = document.getElementById('bExtra');
+    const bInetBox = document.getElementById('bInetBox');
+    const bInetPromo = document.getElementById('bInetPromo');
+    const bPriceLbl = document.getElementById('bPriceLabel');
+    const bPriceMain = document.getElementById('bPriceMain');
+    const bPriceSub = document.getElementById('bPriceSub');
+    const bSave = document.getElementById('bSaveBox');
+
+    bSpecs.style.display = 'grid';
+    bExtra.style.display = 'none';
+    bInetBox.style.display = 'none';
+
+    const opts = getOptionsState(mode);
+    let baseCompare = fee;
+
+    if (mode === 'clone') {
+        bSub.style.display = 'none';
+        bTitle.textContent = 'Персональный';
+        const unlim = document.getElementById('cloneGbUnlim').checked;
+        const gbVal = document.getElementById('cloneGb').value || '50';
+        const minVal = document.getElementById('cloneMin').value || '500';
+        document.getElementById('bGb').textContent = unlim ? 'Безлимитный' : gbVal + ' ГБ';
+        document.getElementById('bMin').textContent = minVal;
+        document.getElementById('bSms').textContent = '100';
+
+        const enteredBase = parseFloat(document.getElementById('baseFee').value) || 0;
+        if (enteredBase > fee) baseCompare = enteredBase;
+
+        if (opts.msOn) {
+            bExtra.style.display = 'inline-block';
+            bExtra.textContent = '👨‍👩‍👧‍👦 Опция «МегаСемья» включена';
+        }
+        if (opts.inetOn) {
+            bInetBox.style.display = 'block';
+            document.getElementById('bInetTitle').textContent = `🌐 Дом. интернет ${cloneInetSpeed} Мбит/с`;
+            document.getElementById('bInetPrice').textContent = `${opts.inetPrice} ₽/мес`;
+            bInetPromo.style.display = opts.inetPromo ? 'inline-block' : 'none';
+        }
+    } else {
+        bSub.style.display = 'inline-block';
+        bSub.textContent = 'Тариф МегаФон';
+        const clientTariffName = mskTariff.bannerName || mskTariff.name;
+        bTitle.textContent = 'Тариф «' + clientTariffName + '»';
+        document.getElementById('bGb').textContent = mskTariff.gb;
+        document.getElementById('bMin').textContent = mskTariff.min;
+        document.getElementById('bSms').textContent = mskTariff.sms;
+
+        if (opts.msOn) {
+            bExtra.style.display = 'inline-block';
+            if (mskTariff.msFreeCount === 1) {
+                bExtra.textContent = '👨‍👩‍👧‍👦 МегаСемья: 1 участник бесплатно';
+            } else if (mskTariff.msFreeCount === 2) {
+                bExtra.textContent = '👨‍👩‍👧‍👦 МегаСемья: до 2 участников бесплатно';
+            } else {
+                bExtra.textContent = '👨‍👩‍👧‍👦 Опция «МегаСемья» включена';
+            }
+        }
+        if (opts.inetOn) {
+            bInetBox.style.display = 'block';
+            document.getElementById('bInetTitle').textContent = `🌐 Дом. интернет ${mskInetSpeed} Мбит/с`;
+            document.getElementById('bInetPrice').textContent = `${opts.inetPrice} ₽/мес`;
+            bInetPromo.style.display = opts.inetPromo ? 'inline-block' : 'none';
+        }
+    }
+
+    const msSimOnce = opts.msOn ? 100 : 0;
+    const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
+    const nextMonthFee = fee + opts.msMonthly;
+
+    if (months === 0) {
+        const total30Days = nextMonthFee + opts.inetMonthlyNow;
+        bPriceLbl.style.display = 'block';
+        bPriceLbl.textContent = 'Абонентская плата за 30 дней';
+        bPriceMain.textContent = `${total30Days} ₽ / 30 дней`;
+        
+        let notes = [`Стартовый платёж: ${startFee} ₽`];
+        if (opts.inetOn && opts.inetPromo) {
+            notes.push(`С 4-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней`);
+        }
+        bPriceSub.innerHTML = notes.join('<br>');
+        bSave.style.display = 'none';
+    } else {
+        const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
+        const mPrice = roundMega(fee * discMap[months]);
+        const monthlyAb = mPrice + opts.msMonthly;
+        const total = monthlyAb * months;
+        const save = Math.max(0, (baseCompare * months) - (mPrice * months));
+
+        bPriceLbl.style.display = 'block';
+        bPriceLbl.textContent = `Абонемент на ${months} мес.`;
+        bPriceMain.textContent = `${total} ₽`;
+
+        let subLines = [`Выходит ${monthlyAb + opts.inetMonthlyNow} ₽ / 30 дней`];
+        if (opts.inetOn && opts.inetPromo) {
+            subLines.push(`С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽ / 30 дней`);
+        }
+        bPriceSub.innerHTML = subLines.join('<br>');
+        bSave.style.display = 'block';
+        bSave.textContent = `🎉 Ваша выгода: ${save} ₽`;
+    }
+
+    document.getElementById('clientBanner').classList.add('open');
+    if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor('#00b956');
+        if (tg.BackButton) tg.BackButton.show();
+    }
+}
+
+function closeBanner() {
+    document.getElementById('clientBanner').classList.remove('open');
+    if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor('#f1f5f9');
+        if (tg.BackButton) tg.BackButton.hide();
+    }
+}
+</script>
+</body>
+</html>

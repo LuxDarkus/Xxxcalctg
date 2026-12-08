@@ -560,6 +560,14 @@
         .yota-plan-total { color:#171717; background:#eaf7ff; padding:7px 9px; border-radius:8px;
             margin-top:9px; font-size:13px; font-weight:700; }
         .yota-activation-note { color:#64748b; text-align:center; font-size:12px; margin-top:10px; }
+        .yota-changelog { margin-top: 22px; border: 1px solid #dbeafe; border-radius: 12px; background: #f8fbff; overflow: hidden; }
+        .yota-changelog summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; user-select: none; }
+        .yota-changelog summary::-webkit-details-marker { display: none; }
+        .yota-changelog summary::after { content: '+'; color: #0284c7; font-size: 21px; line-height: 1; font-weight: 500; }
+        .yota-changelog[open] summary::after { content: '−'; }
+        .yota-changelog-content { padding: 0 15px 15px; color: #64748b; font-size: 12px; line-height: 1.55; }
+        .yota-changelog-version { color: #0f172a; font-weight: 800; margin-bottom: 6px; }
+        .yota-changelog-content p { margin: 5px 0; }
         .yota-hidden-plan { display:none; }
         .yota-hidden-plan.revealed { display:block; }
         .yota-banner-theme { background:linear-gradient(145deg,#171717 0%,#242424 52%,#00aaff 100%) !important; }
@@ -645,7 +653,7 @@
                 <input type="checkbox" id="cloneMsCheck" onchange="calcManual()">
                 <div>
                     <div class="ms-toggle-title">С МегаСемьёй</div>
-                    <div class="ms-toggle-sub">+100 ₽ к МАП / +300 в месяц</div>
+                    <div class="ms-toggle-sub">+250 ₽ к МАП / +300 ₽ в месяц</div>
                 </div>
             </div>
         </label>
@@ -772,6 +780,15 @@
                 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
             </button>
         </div>
+        <details class="yota-changelog">
+            <summary>Список изменений</summary>
+            <div class="yota-changelog-content">
+                <div class="yota-changelog-version">Версия 2.0.1</div>
+                <p>• Исправлен расчёт выгоды на странице клонирования тарифа.</p>
+                <p>• Если исходный тариф указан, выгода считается относительно цены тарифа другого оператора.</p>
+                <p>• Если исходный тариф не задействован и поле пустое, выгода рассчитывается по скидке абонемента — 10%, 15% или 20%.</p>
+            </div>
+        </details>
     </div>
 </div>
 
@@ -790,7 +807,7 @@
         <span>🔵Yota🔵</span>
     </div>
 </nav>
-<div class="app-version-footer">Версия 1.6.1 • Актуально на 09.12.2026</div>
+<div class="app-version-footer">Версия 2.0.1 • Актуально на 09.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -980,12 +997,15 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
 
     const opts = getOptionsState(mode);
     const msSimOnce = opts.msOn ? 100 : 0;
-    const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
+    // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
+    // Сначала округляем базовую часть МАП, затем добавляем SIM и половину платы за участника.
+    const msMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
+    const startFee = roundMega((fee / 2) + 150) + msMapFee + msSimOnce + opts.inetMonthlyNow;
     const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
 
     let partsList = ['50% АП + 150 ₽ активация'];
     if (opts.msOn) {
-        partsList.push(opts.msMonthly > 0 ? `+ ${opts.msMonthly} ₽ МС + 100 ₽ SIM` : '+ 100 ₽ SIM');
+        partsList.push(opts.msMonthly > 0 ? `+ ${msMapFee} ₽ МС (15 дней) + 100 ₽ SIM` : '+ 100 ₽ SIM');
     }
     if (opts.inetOn && !opts.inetPromo) {
         partsList.push(`+ ${opts.inetPrice} ₽ ДИ`);
@@ -1014,7 +1034,12 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         return html + `<div class="warn-min">⚠️ Минимальная цена клона и абонемента — 400 ₽/мес.</div>`;
     }
 
-    const baseCompare = (refBaseFee && refBaseFee > fee) ? refBaseFee : fee;
+    // На странице клонирования: если указан исходный тариф клиента, сравниваем с ним.
+    // Если поле пустое — показываем выгоду именно от скидки абонемента (10/15/20%).
+    const hasReferenceTariff = mode === 'clone' && refBaseFee > 0;
+    const baseCompare = mode === 'clone'
+        ? (hasReferenceTariff ? refBaseFee : fee)
+        : ((refBaseFee && refBaseFee > fee) ? refBaseFee : fee);
 
     html += `<div class="ab-section-title">Абонементы со скидкой</div>`;
     const plans = [
@@ -1026,7 +1051,9 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         const mPrice = roundMega(fee * p.d);
         const monthlyAb = mPrice + opts.msMonthly;
         const total = roundMega((fee * p.m * p.d) + 150) + (opts.msMonthly * p.m);
-        const save = Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
+        const save = (mode === 'clone' && !hasReferenceTariff)
+            ? Math.round(fee * p.m * (1 - p.d))
+            : Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
 
         const monthlyWithAll = monthlyAb + opts.inetMonthlyNow;
         let abBreakdown = [`${mPrice} ₽ тариф`];
@@ -1075,7 +1102,9 @@ function selectMoscowTariff(btn, name, price) {
         } else if (mskTariff.msFreeCount === 2) {
             msSub.textContent = 'До 2 участников бесплатно • +100 ₽ SIM к МАП';
         } else {
-            msSub.textContent = '+100 ₽ к МАП / +300 в месяц';
+            msSub.textContent = name === 'МП5'
+                ? '+250 ₽ к МАП / +300 ₽ в месяц'
+                : '+100 ₽ к МАП / +300 ₽ в месяц';
         }
     }
 
@@ -1178,7 +1207,7 @@ function openBanner(mode, months, fee) {
         document.getElementById('bSms').textContent = '100';
 
         const enteredBase = parseFloat(document.getElementById('baseFee').value) || 0;
-        if (enteredBase > fee) baseCompare = enteredBase;
+        if (enteredBase > 0) baseCompare = enteredBase;
 
         if (opts.msOn) {
             bExtra.style.display = 'inline-block';
@@ -1218,7 +1247,10 @@ function openBanner(mode, months, fee) {
     }
 
     const msSimOnce = opts.msOn ? 100 : 0;
-    const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
+    // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
+    // Сначала округляем базовую часть МАП, затем добавляем SIM и половину платы за участника.
+    const msMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
+    const startFee = roundMega((fee / 2) + 150) + msMapFee + msSimOnce + opts.inetMonthlyNow;
     const nextMonthFee = fee + opts.msMonthly;
 
     if (months === 0) {
@@ -1238,7 +1270,9 @@ function openBanner(mode, months, fee) {
         const mPrice = roundMega(fee * discMap[months]);
         const monthlyAb = mPrice + opts.msMonthly;
         const total = roundMega((fee * months * discMap[months]) + 150) + (opts.msMonthly * months);
-        const save = Math.max(0, (baseCompare * months) - (mPrice * months));
+        const save = (mode === 'clone' && !(parseFloat(document.getElementById('baseFee').value) > 0))
+            ? Math.round(fee * months * (1 - discMap[months]))
+            : Math.max(0, (baseCompare * months) - (mPrice * months));
 
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = `Абонемент на ${months} мес.`;

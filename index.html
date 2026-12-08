@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Калькулятор абонементов — Москва</title>
+    <title>Калькулятор абонементов</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -574,7 +574,7 @@
 <div id="page-tariffs" class="page">
     <div class="card" style="padding-bottom: 10px;">
         <h2>Тарифы МегаФон (Москва)</h2>
-        <div class="version-badge">Версия 1.4.1 • Актуально на 08.12.2026</div>
+        <div class="version-badge">Версия 1.4.2 • Актуально на 08.12.2026</div>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
                 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -839,7 +839,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
     const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
 
-    let partsList = ['50% АП + 150 ₽ актив.'];
+    let partsList = ['50% АП + 150 ₽ активация'];
     if (opts.msOn) {
         partsList.push(opts.msMonthly > 0 ? `+ ${opts.msMonthly} ₽ МС + 100 ₽ SIM` : '+ 100 ₽ SIM');
     }
@@ -859,8 +859,8 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${fee + opts.msMonthly + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
         : '';
 
-    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (помесячно)</div>
-        <div class="no-ab-row"><span>1-й месяц (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
+    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
+        <div class="no-ab-row"><span>Стартовый платёж (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
         <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
         <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${monthBreakdown.join(' + ')}</div>
         ${promoLine}

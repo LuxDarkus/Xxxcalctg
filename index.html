@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Калькулятор абонементов</title>
+    <title>Калькулятор абонементов — Москва</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -574,7 +574,7 @@
 <div id="page-tariffs" class="page">
     <div class="card" style="padding-bottom: 10px;">
         <h2>Тарифы МегаФон (Москва)</h2>
-        <div class="version-badge">Версия 1.4.2 • Актуально на 08.12.2026</div>
+        <div class="version-badge">Версия 1.4.3 • Актуально на 08.12.2026</div>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
                 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -707,9 +707,9 @@ if (tg) {
 
 const moscowTariffsData = {
     'МП5': { bannerName: 'Для развлечений', gb: 'Безлимитный', min: '1000', sms: '100', inet100: 490, inet500: 590, msCost: 300, msFreeCount: 0 },
-    'Минимум': { gb: '10 ГБ', min: '200', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Минимум +': { gb: '50 ГБ', min: '400', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Максимум': { gb: '50 ГБ', min: '800', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Минимум': { gb: '10 ГБ', min: '200', sms: '9 МегаСил', inet100: 250, inet500: 350, msCost: 0, msFreeCount: 0 },
+    'Минимум +': { gb: '50 ГБ', min: '400', sms: '9 МегаСил', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
+    'Максимум': { gb: '50 ГБ', min: '800', sms: '9 МегаСил', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
     'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
@@ -839,7 +839,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const startFee = roundMega((fee / 2) + 150) + opts.msMonthly + msSimOnce + opts.inetMonthlyNow;
     const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
 
-    let partsList = ['50% АП + 150 ₽ активация'];
+    let partsList = ['50% АП + 150 ₽ актив.'];
     if (opts.msOn) {
         partsList.push(opts.msMonthly > 0 ? `+ ${opts.msMonthly} ₽ МС + 100 ₽ SIM` : '+ 100 ₽ SIM');
     }
@@ -859,8 +859,8 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${fee + opts.msMonthly + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
         : '';
 
-    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
-        <div class="no-ab-row"><span>Стартовый платёж (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
+    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (помесячно)</div>
+        <div class="no-ab-row"><span>1-й месяц (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
         <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
         <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${monthBreakdown.join(' + ')}</div>
         ${promoLine}
@@ -1005,9 +1005,9 @@ function openBanner(mode, months, fee) {
         }
     } else {
         bSub.style.display = 'inline-block';
-        bSub.textContent = 'Тарифное предложение';
+        bSub.textContent = 'Тариф МегаФон';
         const clientTariffName = mskTariff.bannerName || mskTariff.name;
-        bTitle.textContent = '📱 «' + clientTariffName + '»';
+        bTitle.textContent = 'Тариф «' + clientTariffName + '»';
         document.getElementById('bGb').textContent = mskTariff.gb;
         document.getElementById('bMin').textContent = mskTariff.min;
         document.getElementById('bSms').textContent = mskTariff.sms;

@@ -577,11 +577,11 @@
         <div class="version-badge">Версия 1.4.0 • Актуально на 08.12.2026</div>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
-                <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 500 мин • 100 SMS</div></div>
+                <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
                 <span class="ms-tag">МегаСемья</span>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум', 550)">
-                <div><div class="t-name">Ми��имум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 9 МегаСил</div></div>
+                <div><div class="t-name">Минимум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 9 МегаСил</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум +', 650)">
                 <div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин • 9 МегаСил</div></div>
@@ -706,7 +706,7 @@ if (tg) {
 }
 
 const moscowTariffsData = {
-    'МП5': { bannerName: 'Для развлечений', gb: '50 ГБ', min: '500', sms: '100', inet100: 490, inet500: 590, msCost: 300, msFreeCount: 0 },
+    'МП5': { bannerName: 'Для развлечений', gb: 'Безлимитный', min: '1000', sms: '100', inet100: 490, inet500: 590, msCost: 300, msFreeCount: 0 },
     'Минимум': { gb: '10 ГБ', min: '200', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Минимум +': { gb: '50 ГБ', min: '400', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Максимум': { gb: '50 ГБ', min: '800', sms: '9 МегаСил', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },

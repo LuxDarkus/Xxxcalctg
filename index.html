@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Калькулятор абонементов</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js">
+</script>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
@@ -508,13 +509,92 @@
             font-size: 15px;
             font-weight: 800;
         }
+
+        /* Yota tab: styling is scoped to the new section and banner only */
+        .yota-page { --yota-blue: #00aaff; --yota-black: #171717; }
+        .yota-page h2 { color: var(--yota-black); }
+
+        .megafon-header-strip {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%);
+            color: #fff !important;
+            border: 1.5px solid #a7f3d0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 0 0 14px 0 !important;
+            font-weight: 800 !important;
+            text-align: center;
+            letter-spacing: .2px;
+        }
+        .yota-brand-strip {
+            background: linear-gradient(135deg, #171717 0%, #242424 55%, #00aaff 100%);
+            color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+            font-weight: 800; text-align: center; letter-spacing: .2px;
+        }
+        .yota-plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .yota-plan-btn {
+            background: #fff; border: 1.5px solid #d7eaf7; border-left: 5px solid #00aaff;
+            border-radius: 14px; padding: 14px; text-align: left; cursor: pointer;
+            color: #171717; transition: transform .12s, box-shadow .12s;
+        }
+        .yota-plan-btn:active { transform: scale(.99); }
+        .yota-plan-btn.selected { background:#eaf7ff; border-color:#009de8; box-shadow:0 3px 12px rgba(0,157,232,.16); }
+        .yota-plan-btn:hover { box-shadow: 0 3px 12px rgba(0,170,255,.12); }
+        .yota-plan-top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+        .yota-plan-name { font-size: 16px; font-weight: 800; }
+        .yota-plan-price { color:#009de8; font-size:18px; font-weight:900; white-space:nowrap; }
+        .yota-plan-specs { color:#64748b; font-size:12px; margin-top:6px; line-height:1.45; }
+        .yota-plan-total { color:#171717; background:#eaf7ff; padding:7px 9px; border-radius:8px;
+            margin-top:9px; font-size:13px; font-weight:700; }
+        .yota-activation-note { color:#64748b; text-align:center; font-size:12px; margin-top:10px; }
+        .yota-hidden-plan { display:none; }
+        .yota-hidden-plan.revealed { display:block; }
+        .yota-banner-theme { background:linear-gradient(145deg,#171717 0%,#242424 52%,#00aaff 100%) !important; }
+        .yota-banner-theme .b-subtitle { background:#eaf7ff !important; color:#009de8 !important; }
+        .yota-banner-theme .b-spec-val { color:#009de8 !important; }
+        .yota-banner-theme .b-price-main { color:#009de8 !important; }
+        .yota-banner-theme .b-save-box { background:#eaf7ff !important; border-color:#8dd8ff !important; color:#007db8 !important; }
+        .yota-banner-theme .b-price-sub { color:#475569; }
+
+
+        .app-version-footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 70px;
+            z-index: 90;
+            text-align: center;
+            font-size: 9px;
+            line-height: 1.2;
+            color: #94a3b8;
+            pointer-events: none;
+            padding: 2px 0;
+        }
+        .green-banner-theme {
+            background: linear-gradient(145deg, #064e3b 0%, #047857 55%, #34d399 100%) !important;
+        }
+        .green-banner-theme .banner-card {
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 20px 40px rgba(5, 150, 105, .28);
+        }
+        .green-banner-theme .b-subtitle {
+            background: #d1fae5 !important;
+            color: #047857 !important;
+            border: 1px solid #6ee7b7;
+        }
+        .green-banner-theme .b-spec-val,
+        .green-banner-theme .b-price-main { color: #059669 !important; }
+        .green-banner-theme .b-save-box {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #047857 !important;
+        }
     </style>
 </head>
 <body>
 
 <div id="page-clone" class="page active">
     <div class="card">
-        <h2>Клон (-20%)</h2>
+        <h2 class="megafon-header-strip">Клон (-20%)</h2>
         <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
         
         <div class="pkg-grid">
@@ -573,8 +653,7 @@
 
 <div id="page-tariffs" class="page">
     <div class="card" style="padding-bottom: 10px;">
-        <h2>Тарифы МегаФон (Москва)</h2>
-        <div class="version-badge">Версия 1.4.4 • Актуально на 08.12.2026</div>
+        <h2 class="megafon-header-strip">Тарифы МегаФон</h2>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
                 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -646,6 +725,32 @@
     </div>
 </div>
 
+
+<div id="page-yota" class="page yota-page">
+    <div class="card">
+        <div class="yota-brand-strip">YOTA • АБОНЕМЕНТЫ</div>
+        <h2 id="yotaHeading">Выберите абонемент</h2>
+        <div class="yota-plan-grid">
+            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
+                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 3 месяца</span><span class="yota-plan-price">1 793 ₽</span></div>
+                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
+            </button>
+            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 6)">
+                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 6 месяцев</span><span class="yota-plan-price">3 083 ₽</span></div>
+                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
+            </button>
+            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 12)">
+                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 12 месяцев</span><span class="yota-plan-price">5 670 ₽</span></div>
+                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
+            </button>
+            <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
+                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
+                <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
+            </button>
+        </div>
+    </div>
+</div>
+
 <nav class="bottom-nav">
     <div class="nav-item active" id="nav-clone" onclick="switchTab('clone')">
         <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c-1.1 0-2-.9-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
@@ -655,7 +760,13 @@
         <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div>
         <span>Тарифы МСК</span>
     </div>
+
+    <div class="nav-item" id="nav-yota" onclick="switchTab('yota')">
+        <div class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 0 1 6.7 5H5.3A7 7 0 0 1 12 5zm0 14a7 7 0 0 1-6.7-5h13.4A7 7 0 0 1 12 19z"/></svg></div>
+        <span>Yota</span>
+    </div>
 </nav>
+<div class="app-version-footer">Версия 1.5.0 • Актуально на 08.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -961,7 +1072,50 @@ function recalcMsk() {
     document.getElementById('outputTariff').innerHTML = buildAbonementHtml(mskTariff.price, 'msk', mskTariff.price);
 }
 
+function selectYotaPlan(btn, planKey) {
+    document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    openYotaBanner(planKey);
+}
+
+function openYotaBanner(planKey) {
+    const plans = {
+        3: { title: 'Абонемент на 3 месяца', price: '1 793 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
+        6: { title: 'Абонемент на 6 месяцев', price: '3 083 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
+        12: { title: 'Абонемент на 12 месяцев', price: '5 670 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
+        max: { title: 'Абонемент на Максимум', price: '1 350 ₽', internet: 'Безлимитный', minutes: '800', sms: 'Безлимитные' }
+    };
+    const plan = plans[planKey];
+    if (!plan) return;
+
+    const bSub = document.getElementById('bSubtitle');
+    bSub.style.display = 'inline-block';
+    bSub.textContent = 'YOTA • АБОНЕМЕНТ';
+    document.getElementById('bTitle').textContent = plan.title;
+    document.getElementById('bGb').textContent = plan.internet;
+    document.getElementById('bMin').textContent = plan.minutes;
+    document.getElementById('bSms').textContent = plan.sms;
+    document.getElementById('bSpecsGrid').style.display = 'grid';
+    document.getElementById('bExtra').style.display = 'none';
+    document.getElementById('bInetBox').style.display = 'none';
+    document.getElementById('bPriceLabel').style.display = 'block';
+    document.getElementById('bPriceLabel').textContent = 'Стоимость абонемента';
+    document.getElementById('bPriceMain').textContent = plan.price;
+    document.getElementById('bPriceSub').textContent = '';
+    document.getElementById('bSaveBox').style.display = 'none';
+
+    const banner = document.getElementById('clientBanner');
+    banner.classList.remove('green-banner-theme');
+    banner.classList.add('yota-banner-theme', 'open');
+    if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor('#171717');
+        if (tg.BackButton) tg.BackButton.show();
+    }
+}
+
 function openBanner(mode, months, fee) {
+    document.getElementById('clientBanner').classList.remove('yota-banner-theme');
+    document.getElementById('clientBanner').classList.add('green-banner-theme');
     const bSub = document.getElementById('bSubtitle');
     const bTitle = document.getElementById('bTitle');
     const bSpecs = document.getElementById('bSpecsGrid');
@@ -1074,7 +1228,7 @@ function openBanner(mode, months, fee) {
 }
 
 function closeBanner() {
-    document.getElementById('clientBanner').classList.remove('open');
+    document.getElementById('clientBanner').classList.remove('open', 'yota-banner-theme', 'green-banner-theme');
     if (tg) {
         if (tg.setHeaderColor) tg.setHeaderColor('#f1f5f9');
         if (tg.BackButton) tg.BackButton.hide();

@@ -11,7 +11,7 @@
         body {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
-            padding: 58px 16px 88px 16px;
+            padding: 14px 16px 88px 16px;
             background: #f1f5f9;
             color: #1e293b;
         }
@@ -698,19 +698,29 @@
         body.dark-theme .clone-title-strip, body.dark-theme .megafon-title-strip { color:#fff !important; }
         body.dark-theme .yota-title-strip { color:#fff !important; }
 
-        .theme-toggle { position:fixed; top:max(10px, env(safe-area-inset-top)); right:12px; z-index:1200;
-            display:flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px;
-            border:1px solid #dbe3ed; background:rgba(255,255,255,.94); color:#334155;
-            box-shadow:0 3px 12px rgba(15,23,42,.12); font-family:inherit; font-size:12px; line-height:1.1; font-weight:600; cursor:pointer;
-            backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+        .theme-toggle-row { display:flex; justify-content:flex-end; align-items:center; max-width:420px; margin:0 auto 14px auto; min-height:40px; }
+        .theme-toggle { position:relative; flex:0 0 auto; width:64px; height:36px; padding:3px; border:1px solid #cbd5e1;
+            border-radius:999px; background:#dbe4ef; box-shadow:0 2px 7px rgba(15,23,42,.14); cursor:pointer;
+            transition:background .28s ease,border-color .28s ease,box-shadow .28s ease; }
         .theme-toggle:active { transform:scale(.97); }
-        .theme-toggle-icon { font-size:15px; line-height:1; }
-        body.dark-theme .theme-toggle { background:rgba(21,31,48,.96); color:#e5edf7; border-color:#40516a; }
+        .theme-toggle-track { position:relative; display:block; width:100%; height:100%; }
+        .theme-toggle-thumb { position:absolute; top:0; left:0; width:28px; height:28px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; background:#fff; color:#d97706;
+            box-shadow:0 1px 4px rgba(15,23,42,.22); font-size:17px; line-height:1;
+            transition:transform .3s cubic-bezier(.2,.8,.2,1),background .28s ease,color .28s ease; }
+        .theme-toggle[aria-pressed="true"] { background:#26364d; border-color:#526782; }
+        .theme-toggle[aria-pressed="true"] .theme-toggle-thumb { transform:translateX(26px); background:#101b2c; color:#c4b5fd; }
+        body.dark-theme .theme-toggle { box-shadow:0 2px 8px rgba(0,0,0,.3); }
+        @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }
 
     </style>
 </head>
 <body>
-<button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить ночную тему" aria-pressed="false" onclick="toggleTheme()"><span class="theme-toggle-icon" id="themeToggleIcon">☾</span><span id="themeToggleText">Ночная тема</span></button>
+<div class="theme-toggle-row">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()">
+        <span class="theme-toggle-track"><span class="theme-toggle-thumb" id="themeToggleIcon" aria-hidden="true">☀</span></span>
+    </button>
+</div>
 
 <div id="page-clone" class="page">
     <div class="card transfer-page-header">
@@ -867,7 +877,7 @@
 
 <div id="page-yota" class="page yota-page">
     <div class="card">
-        <div class="page-title-strip yota-title-strip">YOTA • АБОНЕМЕНТЫ</div>
+        <div class="page-title-strip yota-title-strip">YOTA</div>
         <h2 id="yotaHeading">Выберите абонемент</h2>
         <div class="yota-plan-grid">
             <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
@@ -890,7 +900,10 @@
         <details class="yota-changelog">
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
-                <div class="yota-changelog-version">Версия 2.1.9</div>
+                <div class="yota-changelog-version">Версия 2.1.10</div>
+                <p>• Переключатель темы заменён на компактный переключатель</p>
+                <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
+                <div class="changelog-version">Версия 2.1.9</div>
                 <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
                 <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
                 <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
@@ -916,7 +929,7 @@
         <span>Yota</span>
     </button>
 </nav>
-<div class="app-version-footer">Версия 2.1.9 • Актуально на 09.12.2026</div>
+<div class="app-version-footer">Версия 2.1.10 • Актуально на 09.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -957,13 +970,11 @@ function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const btn = document.getElementById('themeToggle');
     const icon = document.getElementById('themeToggleIcon');
-    const label = document.getElementById('themeToggleText');
     if (btn) {
         btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить ночную тему');
     }
-    if (icon) icon.textContent = isDark ? '☀' : '☾';
-    if (label) label.textContent = isDark ? 'Дневная тема' : 'Ночная тема';
+    if (icon) icon.textContent = isDark ? '☾' : '☀';
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
         const color = isDark ? '#0b1220' : '#f1f5f9';
@@ -979,7 +990,9 @@ function toggleTheme() {
 (function initTheme() {
     let saved = 'light';
     try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
-    if (saved === 'dark') document.body.classList.add('dark-theme');
+    // Применяем тему через общий обработчик, чтобы синхронизировать
+    // не только оформление страницы, но и положение/иконку переключателя.
+    applyTheme(saved === 'dark');
 })();
 
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;

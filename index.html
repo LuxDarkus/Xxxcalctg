@@ -1361,7 +1361,7 @@ function selectDeviceTariff(btn, name, price, bonusGb) {
 function buildDeviceTariffHtml(t) {
     if (t.bonusGb === -1) {
         return `<div class="no-ab-box">
-            <div class="no-ab-title">Тариф без абонемента</div>
+            <div class="no-ab-title">бБез абонемента (30 дней)</div>
             <div class="no-ab-row"><span>МАП:</span><span class="start-price">450 ₽</span></div>
             <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">200 ₽/мес</span></div>
             <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, 450, 200, 650, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер (без абонемента)</button>

@@ -12,32 +12,33 @@
 <body>
  <div class="workspace-viewport" id="workspaceViewport">
   <div class="workspace-track" id="workspaceTrack">
+   <!-- ======Акция===== -->
    <div class="workspace-slide" id="slide-promo">
     <div id="page-promo" class="page promo-page">
      <div class="card transfer-page-header">
       <div class="page-heading-with-theme">
        <h1 class="page-title-strip promo-title-strip"><span class="strip-badge badge-mf">★</span><span class="strip-title-text">Акция!</span></h1>
-       <button type="button" class="theme-circle-btn promo-nav-toggle-btn" id="promoNavToggleBtn" aria-label="Скрыть панель навигации" title="Скрыть/показать меню" onclick="togglePromoNav()">
-<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+       <button type="button" class="theme-circle-btn promo-nav-toggle-btn" id="promoNavToggleBtn" aria-label="Режим показа клиенту" title="Скрыть/показать лишние элементы" onclick="togglePromoNav()">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </button>
       </div>
      </div>
      <div class="card promo-hero-card">
-      <div class="promo-pill-badge">Специальное предложение </div>
+      <div class="promo-pill-badge">Специальное предложение </div>
       <h2 class="promo-main-heading">Переходи в МегаФон<br>со своим номером!</h2>
-      <div class="promo-big-price">
+      <div class="promo-big-price" id="promoBigPriceBox">
        <div class="promo-price-val">90 ДНЕЙ ЗА 0 ₽</div>
        <div class="promo-price-sub">🎁 Скидка 100% на первые 3 месяца</div>
       </div>
       <div class="promo-features-grid">
        <div class="promo-feat-box">
-        <div class="promo-feat-icon">
+        <div class="promo-feat-icon" id="promoGbIcon">
          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
 </svg>
         </div>
-        <div class="promo-feat-title">Безлимитный</div>
-        <div class="promo-feat-sub">интернет</div>
+        <div class="promo-feat-title" id="promoGbTitle">Безлимитный</div>
+        <div class="promo-feat-sub" id="promoGbSub">интернет</div>
        </div>
        <div class="promo-feat-box">
         <div class="promo-feat-icon">
@@ -60,11 +61,11 @@
 </svg>
 </span>
         <div>
-         <strong>Ещё 2 номера бесплатно</strong>
-         <span>Делитесь минутами и интернетом с близкими</span>
+         <strong id="promoFamilyTitle">Ещё 2 номера бесплатно</strong>
+         <span id="promoFamilySub">Делитесь минутами и интернетом с близкими</span>
         </div>
        </div>
-       <div class="promo-extra-row">
+       <div class="promo-extra-row" id="promoCisRow">
         <span class="promo-extra-ico">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -75,7 +76,7 @@
          <span>Связь при 0 ₽ (Мессенджеры, Рабочие приложения, Амина)</span>
         </div>
        </div>
-       <div class="promo-extra-row">
+       <div class="promo-extra-row" id="promoTransferRow">
         <span class="promo-extra-ico">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <polyline points="17 1 21 5 17 9"/>
@@ -91,7 +92,7 @@
        </div>
       </div>
      </div>
-     <div class="card promo-lang-card">
+     <div class="card promo-lang-card" id="promoLangCard">
       <h3 class="promo-lang-title">Другие языки</h3>
       <div class="promo-lang-grid" id="promoLangGrid">
        <div class="promo-lang-box">
@@ -131,6 +132,11 @@
      <details class="yota-changelog promo-variant-spoiler" id="promoVariantSpoiler">
       <summary>Варианты</summary>
       <div class="promo-spoiler-body">
+       <div class="lg-seg lg-seg-2 lg-seg-green promo-variant-seg" id="promoAudienceSeg" style="margin-bottom: 10px !important;">
+        <span class="lg-seg-lens" id="promoAudienceLens" aria-hidden="true"></span>
+        <button type="button" class="lg-seg-item active" id="promoAudNonRes" onclick="setPromoAudience('nonresident')"><span>Нерезидент</span><small>90 дней за 0 ₽</small></button>
+        <button type="button" class="lg-seg-item" id="promoAudRes" onclick="setPromoAudience('resident')"><span>Резидент</span><small>Гражданам РФ</small></button>
+       </div>
        <div class="lg-seg lg-seg-2 lg-seg-green promo-variant-seg" id="promoVariantSeg">
         <span class="lg-seg-lens" id="promoVariantLens" aria-hidden="true"></span>
         <button type="button" class="lg-seg-item active" id="promoVar2000" onclick="setPromoVariant(2000)"><span>Персональный</span><small>1 сим-карта</small></button>
@@ -474,41 +480,41 @@
     <div id="page-about" class="page about-page">
      <div class="card">
       <div class="page-heading-with-theme">
- <h2 class="page-title-strip about-title-strip"><span class="strip-badge badge-about">⚙</span><span class="strip-title-text">Настройки</span></h2>
-</div>
-      <section class="about-content">
-      <div class="settings-card-box">
-       <div class="settings-box-title">Настройки</div>
-       <label class="settings-row" for="settingDarkTheme">
-        <div>
-         <div class="settings-row-title">Ночная тема</div>
-         <div class="settings-row-sub">Ручное переключение светлого и тёмного оформления</div>
-        </div>
-        <input type="checkbox" class="ios-switch" id="settingDarkTheme" onchange="toggleTheme()">
-       </label>
-       <label class="settings-row" for="settingSyncTgTheme">
-        <div>
-         <div class="settings-row-title">Тема как в Telegram</div>
-         <div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
-        </div>
-        <input type="checkbox" class="ios-switch" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
-       </label>
-       <label class="settings-row" for="settingNewYearTheme">
-        <div>
-         <div class="settings-row-title">Новогодняя тема 🎄</div>
-         <div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
-        </div>
-        <input type="checkbox" class="ios-switch" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
-       </label>
-       <label class="settings-row" for="settingClassicTheme">
-        <div>
-         <div class="settings-row-title">Legacy тема</div>
-         <div class="settings-row-sub">Оформление из v2.x для слабых устройств</div>
-        </div>
-        <input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
-       </label>
+       <h2 class="page-title-strip about-title-strip"><span class="strip-badge badge-about">⚙</span><span class="strip-title-text">Настройки</span></h2>
       </div>
-        <h3>О приложении</h3>
+      <section class="about-content">
+       <div class="settings-card-box">
+        <div class="settings-box-title">Настройки</div>
+        <label class="settings-row" for="settingDarkTheme">
+<div>
+<div class="settings-row-title">Ночная тема</div>
+<div class="settings-row-sub">Ручное переключение светлого и тёмного оформления</div>
+</div>
+<input type="checkbox" class="ios-switch" id="settingDarkTheme" onchange="toggleTheme()">
+</label>
+        <label class="settings-row" for="settingSyncTgTheme">
+<div>
+<div class="settings-row-title">Тема как в Telegram</div>
+<div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
+</div>
+<input type="checkbox" class="ios-switch" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
+</label>
+        <label class="settings-row" for="settingNewYearTheme">
+<div>
+<div class="settings-row-title">Новогодняя тема 🎄</div>
+<div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
+</div>
+<input type="checkbox" class="ios-switch" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
+</label>
+        <label class="settings-row" for="settingClassicTheme">
+<div>
+<div class="settings-row-title">Legacy тема</div>
+<div class="settings-row-sub">Оформление из v2.x для слабых устройств</div>
+</div>
+<input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
+</label>
+       </div>
+       <h3>О приложении</h3>
        <p>• Приложение является программным обеспечением с открытым исходным кодом.</p>
        <p>• Информация о тарифах и предложениях получена из открытых источников.</p>
        <p>• Все права на товарные знаки, названия, тарифы, материалы и элементы брендинга принадлежат их законным правообладателям — ООО «Скартел» (Yota) и ПАО МегаФон.</p>
@@ -522,99 +528,98 @@
        </ul>
       </section>
       <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.5.0</div>
-          
-     <details class="yota-changelog">
-      <summary>Список изменений</summary>
-       <div class="yota-changelog-content"> 
-       <div class="yota-changelog-version">Версия 3.5.0</div>
-       <p>• Вкладка О приложении переименована в Настройки</p>
-       <div class="yota-changelog-version">Версия 3.4.2</div>
-       <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
-       <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
-       <div class="yota-changelog-version">Версия 3.4.1</div>
-       <p>• Добалвены МегаКино и Ускорение</p>
-       <p>• Добавлен тариф Мобильный Домашний интернет</p>
-       <p>• Ленейка ДляДома перемещена вниз страницы ближе к расчетам </p>
-       <div class="yota-changelog-version">Версия 3.3.0</div>
-       <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
-       <p>• Цена 400₽ теперь вписана по умолчанию </p>
-       <p>• Обновлены цены на ДИ</p>
-       <p>• Добавлены ТП ДляДома и ДляДома+</p>
-       <p>• Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
-       <div class="yota-changelog-version">Версия 3.2.0</div>
-       <p>• Добалены цвета акцента</p>
-       <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
-       <p>• Абонементы Йота теперь расположены в одной карточке</p>
-       <div class="yota-changelog-version">Версия 3.1.0</div>
-       <p>• Добавлены незначительные изменения логики</p>
-       <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
-       <div class="yota-changelog-version">Версия 3.0.4</div>
-       <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
-       <div class="yota-changelog-version">Версия 3.0.3</div>
-       <p>•Добавлен тариф Yota Просто</p>
-       <div class="yota-changelog-version">Версия 3.0.2</div>
-       <p>• Добавлен тариф Премиум</p>
-       <div class="yota-changelog-version">Версия 3.0.1</div>
-       <p>• Повешена производительность CSS</p>
-       <div class="yota-changelog-version">Версия 3.0 Beta</div>
-       <p>• Полный визуальный редизайн Liquid Glass.</p>
-       <p>• Обновлены навигация, поверхности, кнопки, переключатели и анимации.</p>
-       <div class="yota-changelog-version">Версия 2.5.3</div>
-       <p>• Добавлена четвёртая вкладка «О приложении» с информацией об открытом исходном коде, источниках сведений и правообладателях.</p>
-       <div class="yota-changelog-version">Версия 2.5.2</div>
-       <p>• Обновлена версия приложения до 2.5.2.</p>
-       <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
-       <div class="yota-changelog-version">Версия 2.5.1</div>
-       <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
-       <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
-       <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
-       <div class="yota-changelog-version">Версия 2.5.0</div>
-       <p>•Изменения в логике навигации.</p>
-       <div class="yota-changelog-version">Версия 2.4.5</div>
-       <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
-       <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
-       <div class="yota-changelog-version">Версия 2.4.4</div>
-       <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
-       <div class="yota-changelog-version">Версия 2.4.3</div>
-       <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
-       <div class="yota-changelog-version">Версия 2.4.2</div>
-       <p>• Исправлены незначительные ошибки оформления</p>
-       <div class="yota-changelog-version">Версия 2.4.1</div>
-       <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
-       <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
-       <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
-       <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
-       <div class="yota-changelog-version">Версия 2.3</div>
-       <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
-       <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
-       <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
-       <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
-       <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
-       <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
-       <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
-       <div class="yota-changelog-version">Версия 2.2</div>
-       <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
-       <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
-       <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
-       <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
-       <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
-       <div class="yota-changelog-version">Версия 2.1.10</div>
-       <p>• Переключатель темы заменён на компактный переключатель</p>
-       <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
-       <div class="yota-changelog-version">Версия 2.1.9</div>
-       <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
-       <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
-       <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
-       <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
-       <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
-       <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
-       <p>Добавлен Ченчлог</p>
-      </div>
-     </details>
+      <details class="yota-changelog">
+       <summary>Список изменений</summary>
+       <div class="yota-changelog-content">
+        <div class="yota-changelog-version">Версия 3.5.0</div>
+        <p>• Вкладка О приложении переименована в Настройки</p>
+        <div class="yota-changelog-version">Версия 3.4.2</div>
+        <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
+        <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
+        <div class="yota-changelog-version">Версия 3.4.1</div>
+        <p>• Добалвены МегаКино и Ускорение</p>
+        <p>• Добавлен тариф Мобильный Домашний интернет</p>
+        <p>• Ленейка ДляДома перемещена вниз страницы ближе к расчетам </p>
+        <div class="yota-changelog-version">Версия 3.3.0</div>
+        <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
+        <p>• Цена 400₽ теперь вписана по умолчанию </p>
+        <p>• Обновлены цены на ДИ</p>
+        <p>• Добавлены ТП ДляДома и ДляДома+</p>
+        <p>• Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
+        <div class="yota-changelog-version">Версия 3.2.0</div>
+        <p>• Добалены цвета акцента</p>
+        <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
+        <p>• Абонементы Йота теперь расположены в одной карточке</p>
+        <div class="yota-changelog-version">Версия 3.1.0</div>
+        <p>• Добавлены незначительные изменения логики</p>
+        <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
+        <div class="yota-changelog-version">Версия 3.0.4</div>
+        <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
+        <div class="yota-changelog-version">Версия 3.0.3</div>
+        <p>•Добавлен тариф Yota Просто</p>
+        <div class="yota-changelog-version">Версия 3.0.2</div>
+        <p>• Добавлен тариф Премиум</p>
+        <div class="yota-changelog-version">Версия 3.0.1</div>
+        <p>• Повешена производительность CSS</p>
+        <div class="yota-changelog-version">Версия 3.0 Beta</div>
+        <p>• Полный визуальный редизайн Liquid Glass.</p>
+        <p>• Обновлены навигация, поверхности, кнопки, переключатели и анимации.</p>
+        <div class="yota-changelog-version">Версия 2.5.3</div>
+        <p>• Добавлена четвёртая вкладка «О приложении» с информацией об открытом исходном коде, источниках сведений и правообладателях.</p>
+        <div class="yota-changelog-version">Версия 2.5.2</div>
+        <p>• Обновлена версия приложения до 2.5.2.</p>
+        <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
+        <div class="yota-changelog-version">Версия 2.5.1</div>
+        <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
+        <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
+        <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
+        <div class="yota-changelog-version">Версия 2.5.0</div>
+        <p>•Изменения в логике навигации.</p>
+        <div class="yota-changelog-version">Версия 2.4.5</div>
+        <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
+        <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
+        <div class="yota-changelog-version">Версия 2.4.4</div>
+        <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
+        <div class="yota-changelog-version">Версия 2.4.3</div>
+        <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
+        <div class="yota-changelog-version">Версия 2.4.2</div>
+        <p>• Исправлены незначительные ошибки оформления</p>
+        <div class="yota-changelog-version">Версия 2.4.1</div>
+        <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
+        <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
+        <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
+        <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
+        <div class="yota-changelog-version">Версия 2.3</div>
+        <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
+        <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
+        <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
+        <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
+        <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
+        <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
+        <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
+        <div class="yota-changelog-version">Версия 2.2</div>
+        <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
+        <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
+        <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
+        <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
+        <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
+        <div class="yota-changelog-version">Версия 2.1.10</div>
+        <p>• Переключатель темы заменён на компактный переключатель</p>
+        <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
+        <div class="yota-changelog-version">Версия 2.1.9</div>
+        <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
+        <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
+        <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
+        <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
+        <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
+        <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
+        <p>Добавлен Ченчлог</p>
+       </div>
+      </details>
+     </div>
     </div>
    </div>
   </div>
- </div>
  </div>
  <nav class="bottom-nav nav-theme-tariffs" aria-label="Основная навигация">
   <button type="button" class="nav-item" id="nav-promo" onclick="switchTab('promo')" aria-label="Реклама">
@@ -643,8 +648,7 @@
   <button type="button" class="nav-item" id="nav-about" onclick="switchTab('about')" aria-label="Настройки">
 <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span>
 <span>Настройки</span>
-  </button>
-  
+</button>
  </nav>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
@@ -3426,6 +3430,252 @@ body.dark-theme.classic-theme .home-combo-badge {
   border-color: #23745e !important;
   color: #a7f3d0 !important;
 }
+/* ================= АДАПТИВНЫЙ КЛИЕНТСКИЙ БАННЕР (ПЛАНШЕТЫ И БОЛЬШИЕ ЭКРАНЫ) ================= */
+.banner-overlay {
+  padding: max(20px, 4vh) clamp(16px, 5vw, 56px) !important;
+}
+
+.banner-card {
+  width: 100% !important;
+  max-width: min(820px, 90vw) !important;
+  margin: auto !important;
+  padding: clamp(36px, 5.5vh, 64px) clamp(20px, 4vw, 44px) clamp(22px, 3.8vh, 38px) !important;
+  border-radius: clamp(24px, 3vw, 36px) !important;
+}
+
+/* На больших экранах (планшетах) делаем текст, карточки и цены крупными для показа клиенту */
+@media screen and (min-width: 700px) {
+  .banner-close-stealth {
+    top: 18px !important;
+    right: 18px !important;
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 22px !important;
+  }
+
+  .b-subtitle {
+    font-size: clamp(13px, 1.5vw, 16px) !important;
+    padding: 7px 18px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .b-title {
+    font-size: clamp(28px, 3.4vw, 40px) !important;
+    margin-bottom: 22px !important;
+  }
+
+  .b-specs-grid {
+    gap: clamp(12px, 2vw, 20px) !important;
+    margin-bottom: 18px !important;
+  }
+
+  .b-spec-item {
+    padding: clamp(14px, 2.2vh, 22px) 12px !important;
+    border-radius: 18px !important;
+  }
+
+  .b-spec-val {
+    font-size: clamp(18px, 2.2vw, 26px) !important;
+    margin-bottom: 4px !important;
+  }
+
+  .b-spec-lbl {
+    font-size: clamp(13px, 1.4vw, 16px) !important;
+  }
+
+  .b-extra-badge {
+    font-size: clamp(14px, 1.6vw, 18px) !important;
+    padding: 10px 18px !important;
+    border-radius: 13px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .b-inet-box {
+    padding: clamp(14px, 2vh, 20px) clamp(16px, 2.2vw, 24px) !important;
+    border-radius: 18px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .b-inet-head {
+    font-size: clamp(16px, 1.8vw, 21px) !important;
+  }
+
+  .b-inet-promo {
+    font-size: clamp(13px, 1.5vw, 16px) !important;
+    padding: 6px 12px !important;
+    margin-top: 8px !important;
+  }
+
+  .b-price-box {
+    padding: clamp(20px, 3vh, 30px) clamp(18px, 2.5vw, 28px) !important;
+    border-radius: 22px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .b-price-label {
+    font-size: clamp(15px, 1.7vw, 19px) !important;
+    margin-bottom: 8px !important;
+  }
+
+  .b-price-main {
+    font-size: clamp(38px, 4.6vw, 54px) !important;
+  }
+
+  .autopay-banner-old-price {
+    font-size: clamp(24px, 2.8vw, 34px) !important;
+  }
+
+  .b-price-sub {
+    font-size: clamp(15px, 1.7vw, 19px) !important;
+    margin-top: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .b-save-box {
+    padding: clamp(14px, 2vh, 18px) !important;
+    font-size: clamp(17px, 2vw, 22px) !important;
+    border-radius: 16px !important;
+  }
+}
+/* ================= РЕЖИМ ПОКАЗА КЛИЕНТУ НА ВКЛАДКЕ «АКЦИЯ!» ================= */
+#page-promo.promo-client-mode #promoVariantSpoiler {
+  display: none !important;
+}
+
+#slide-promo,
+#page-promo,
+#page-promo .promo-hero-card,
+#page-promo .promo-lang-card {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Убираем резерв места под боковую и нижнюю навигацию */
+#slide-promo:has(#page-promo.promo-client-mode) {
+  padding-right: max(16px, calc(var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px)) + 16px)) !important;
+  padding-bottom: max(14px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px)) !important;
+}
+
+/* 1. В ландшафте на планшете (≥ 820px) размещаем главный оффер и языки рядом в 2 колонки, чтобы всё влезало в 1 экран без скролла */
+@media screen and (orientation: landscape) and (min-width: 820px) {
+  #page-promo.promo-client-mode {
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 12px 14px !important;
+    align-items: stretch !important;
+  }
+
+  #page-promo.promo-client-mode > .transfer-page-header {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 0 !important;
+    padding: 8px 14px !important;
+  }
+
+  #page-promo.promo-client-mode > .promo-hero-card {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2vw, 24px) !important;
+  }
+
+  #page-promo.promo-client-mode > .promo-lang-card:not([style*="display: none"]) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: clamp(14px, 2.2vh, 22px) clamp(14px, 1.8vw, 20px) !important;
+  }
+
+  /* Если выбран «Резидент» (языки скрыты), прячем колонку языков и растягиваем главную карточку на весь экран */
+  #page-promo.promo-client-mode > .promo-lang-card[style*="display: none"] {
+    display: none !important;
+  }
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) > .promo-hero-card {
+    grid-column: 1 / -1 !important;
+    padding: clamp(22px, 3.5vh, 36px) clamp(24px, 4vw, 48px) !important;
+  }
+
+  /* Компактная подгонка размеров элементов внутри 2 колонок */
+  #page-promo.promo-client-mode .promo-pill-badge {
+    align-self: center !important;
+    margin-bottom: 6px !important;
+  }
+  #page-promo.promo-client-mode .promo-main-heading {
+    font-size: clamp(20px, 2.4vw, 28px) !important;
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-big-price {
+    padding: clamp(12px, 2vh, 18px) 14px !important;
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-price-val {
+    font-size: clamp(26px, 3.2vw, 38px) !important;
+  }
+  #page-promo.promo-client-mode .promo-features-grid {
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-feat-box {
+    padding: 10px 8px !important;
+  }
+  #page-promo.promo-client-mode .promo-extra-list {
+    gap: 7px !important;
+  }
+  #page-promo.promo-client-mode .promo-extra-row {
+    padding: 9px 12px !important;
+  }
+
+  /* Карточка языков справа: 1 колонка из 4 плашек во всю высоту */
+  #page-promo.promo-client-mode .promo-lang-title {
+    margin-bottom: 8px !important;
+    font-size: 15px !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box {
+    padding: 8px 11px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-head {
+    margin-bottom: 3px !important;
+    font-size: 12.5px !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box ul {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box li {
+    margin-bottom: 1px !important;
+  }
+}
+
+/* 2. Портретный режим или экраны < 820px в режиме показа */
+@media screen and (orientation: portrait), screen and (max-width: 819px) {
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) {
+    min-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-hero-card {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    margin-bottom: 0 !important;
+  }
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -4808,7 +5058,8 @@ function openBanner(mode, months, fee) {
     let baseCompare = fee;
 
     if (mode === 'clone') {
-        bSub.style.display = 'none';
+                bSub.style.display = 'inline-block';
+        bSub.textContent = 'Только при переносе номера';
         bTitle.textContent = 'Персональное предложение';
         const unlim = document.getElementById('cloneGbUnlim').checked;
         const gbVal = document.getElementById('cloneGb').value || 'Безлимитный';
@@ -5463,64 +5714,125 @@ window.addEventListener('resize', () => {
     else details.removeAttribute('open');
 }, { passive: true });
 let activePromoVariant = 2000;
+let activePromoAudience = 'nonresident';
+
+const PROMO_INFINITY_SVG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
+const PROMO_GB_SVG = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
+
 const PROMO_VARIANTS = {
     2000: {
         minutes: '2000 минут',
         showFamily: false,
         langs: [
-            {
-                code: 'RU',
-                head: 'Безлимитный интернет + 2000 мин',
-                items: ['90 дней за 0 ₽ (скидка 100%)', 'Связь при 0 ₽ (50 мин, мессенджеры и сервисы)', 'Переводы 0,8% — Таджикистан и Кыргызстан']
-            },
-            {
-                code: 'UZ',
-                head: 'Cheksiz internet + 2000 daq',
-                items: ['90 kun bepul (100% chegirma)', '0 da aloqa (50 daq, messenjerlar va xizmatlar)', "Toj./Qirg'ga 0,8% o'tkazmalar"]
-            },
-            {
-                code: 'TJ',
-                head: 'Интернети бемаҳдуд + 2000 дақ',
-                items: ['90 рӯз ройгон (100% тахфиф)', 'Алоқа дар 0 (50 дақ, мессенҷерҳо ва хизматрасониҳо)', 'Интиқол ба Тоҷ./Қирғ. 0,8%']
-            },
-            {
-                code: 'KG',
-                head: 'Чексиз интернет + 2000 мүн',
-                items: ['90 күн бекер (100% арзандатуу)', 'Байланыш 0 (50 мүн, мессенжерлер жана сервистер)', 'Таж./Кырг. 0,8% которуу']
-            }
+            { code: 'RU', head: 'Безлимитный интернет + 2000 мин', items: ['90 дней за 0 ₽ (скидка 100%)', 'Связь при 0 ₽ (50 мин, мессенджеры и сервисы)', 'Переводы 0,55% — Таджикистан и Кыргызстан'] },
+            { code: 'UZ', head: 'Cheksiz internet + 2000 daq', items: ['90 kun bepul (100% chegirma)', '0 da aloqa (50 daq, messenjerlar va xizmatlar)', "Toj./Qirg'ga 0,55% o'tkazmalar"] },
+            { code: 'TJ', head: 'Интернети бемаҳдуд + 2000 дақ', items: ['90 рӯз ройгон (100% тахфиф)', 'Алоқа дар 0 (50 дақ, мессенҷерҳо ва хизматрасониҳо)', 'Интиқол ба Тоҷ./Қирғ. 0,55%'] },
+            { code: 'KG', head: 'Чексиз интернет + 2000 мүн', items: ['90 күн бекер (100% арзандатуу)', 'Байланыш 0 (50 мүн, мессенжерлер жана сервистер)', 'Таж./Кырг. 0,55 % которуу'] }
         ]
     },
     4000: {
         minutes: '4000 минут',
         showFamily: true,
         langs: [
-            {
-                code: 'RU',
-                head: 'Безлимитный интернет + 4000 мин',
-                items: ['90 дней за 0 ₽ (скидка 100%)', 'Ещё 2 номера бесплатно в группе', 'Связь при 0 ₽ • Переводы 0,8% (Тадж./Кырг.)']
-            },
-            {
-                code: 'UZ',
-                head: 'Cheksiz internet + 4000 daq',
-                items: ['90 kun bepul (100% chegirma)', 'Yana 2 ta raqam bepul', "0 da aloqa • Toj./Qirg'ga 0,8% o'tkazmalar"]
-            },
-            {
-                code: 'TJ',
-                head: 'Интернети бемаҳдуд + 4000 дақ',
-                items: ['90 рӯз ройгон (100% тахфиф)', 'Боз 2 рақами дигар ройгон', 'Алоқа дар 0 • Интиқол ба Тоҷ./Қирғ. 0,8%']
-            },
-            {
-                code: 'KG',
-                head: 'Чексиз интернет + 4000 мүн',
-                items: ['90 күн бекер (100% арзандатуу)', 'Дагы 2 номер бекер', 'Байланыш 0 • Таж./Кырг. 0,8% которуу']
-            }
+            { code: 'RU', head: 'Безлимитный интернет + 4000 мин', items: ['90 дней за 0 ₽ (скидка 100%)', 'Ещё 2 номера бесплатно в группе', 'Связь при 0 ₽ • Переводы 0,55% (Тадж./Кырг.)'] },
+            { code: 'UZ', head: 'Cheksiz internet + 4000 daq', items: ['90 kun bepul (100% chegirma)', 'Yana 2 ta raqam bepul', "0 da aloqa • Toj./Qirg'ga 0,55% o'tkazmalar"] },
+            { code: 'TJ', head: 'Интернети бемаҳдуд + 4000 дақ', items: ['90 рӯз ройгон (100% тахфиф)', 'Боз 2 рақами дигар ройгон', 'Алоқа дар 0 • Интиқол ба Тоҷ./Қирғ. 0,55%'] },
+            { code: 'KG', head: 'Чексиз интернет + 4000 мүн', items: ['90 күн бекер (100% арзандатуу)', 'Дагы 2 номер бекер', 'Байланыш 0 • Таж./Кырг. 0,55 % которуу'] }
         ]
     }
 };
 
+function renderPromoScreen() {
+    const isResident = activePromoAudience === 'resident';
+    const data = PROMO_VARIANTS[activePromoVariant];
+
+    // 1. Скрываем выбор «Персональный / ВИП +» для Резидента (у него только Персональный 400 ₽)
+    const variantSeg = document.getElementById('promoVariantSeg');
+    if (variantSeg) {
+        variantSeg.style.display = isResident ? 'none' : 'grid';
+    }
+
+    // 2. Зелёная плашка с ценой: для Резидента — «400 ₽ / мес», для Нерезидента — «90 ДНЕЙ ЗА 0 ₽»
+    const bigPriceBox = document.getElementById('promoBigPriceBox');
+    if (bigPriceBox) {
+        bigPriceBox.style.display = 'block';
+        const priceVal = bigPriceBox.querySelector('.promo-price-val');
+        const priceSub = bigPriceBox.querySelector('.promo-price-sub');
+        if (isResident) {
+            if (priceVal) priceVal.textContent = '400 ₽ / мес';
+            if (priceSub) priceSub.textContent = '✨ Персональный тариф при переносе номера';
+        } else {
+            if (priceVal) priceVal.textContent = '90 ДНЕЙ ЗА 0 ₽';
+            if (priceSub) priceSub.textContent = '🎁 Скидка 100% на первые 3 месяца';
+        }
+    }
+
+    // 3. Пакеты интернета и минут (для Резидента всегда 2000 мин и Безлимит)
+    const gbIcon = document.getElementById('promoGbIcon');
+    const gbTitle = document.getElementById('promoGbTitle');
+    const gbSub = document.getElementById('promoGbSub');
+    const minEl = document.getElementById('promoMinTitle');
+
+    if (gbIcon) gbIcon.innerHTML = PROMO_INFINITY_SVG;
+    if (gbTitle) gbTitle.textContent = 'Безлимитный';
+    if (gbSub) gbSub.textContent = 'интернет';
+    if (minEl) minEl.textContent = isResident ? '2000 минут' : data.minutes;
+
+    // 4. Строка МегаСемьи
+    const famRow = document.getElementById('promoFamilyRow');
+    const famTitle = document.getElementById('promoFamilyTitle');
+    const famSub = document.getElementById('promoFamilySub');
+    if (famRow) {
+        if (isResident) {
+            famRow.style.display = 'flex';
+            if (famTitle) famTitle.textContent = 'МегаСемья (+300 ₽/мес)';
+            if (famSub) famSub.textContent = 'Пакет для участников: 2000 мин и 40 ГБ';
+        } else {
+            famRow.style.display = data.showFamily ? 'flex' : 'none';
+            if (famTitle) famTitle.textContent = 'Ещё 2 номера бесплатно';
+            if (famSub) famSub.textContent = 'Делитесь минутами и интернетом с близкими';
+        }
+    }
+
+    // 5. Скрываем 50 минут в СНГ, переводы и блок «Другие языки» для Резидента
+    const cisRow = document.getElementById('promoCisRow');
+    const transferRow = document.getElementById('promoTransferRow');
+    const langCard = document.getElementById('promoLangCard');
+    if (cisRow) cisRow.style.display = isResident ? 'none' : 'flex';
+    if (transferRow) transferRow.style.display = isResident ? 'none' : 'flex';
+    if (langCard) langCard.style.display = isResident ? 'none' : 'block';
+
+    // 6. Обновляем языки для Нерезидента
+    const langGrid = document.getElementById('promoLangGrid');
+    if (langGrid && !isResident) {
+        langGrid.innerHTML = data.langs.map(l => `
+            <div class="promo-lang-box">
+                <div class="promo-lang-head"><span>${l.code}</span> ${l.head}</div>
+                <ul>${l.items.map(item => `<li>${item}</li>`).join('')}</ul>
+            </div>
+        `).join('');
+    }
+}
+
+
+function setPromoAudience(aud, customX = null) {
+    activePromoAudience = aud === 'resident' ? 'resident' : 'nonresident';
+    const isRes = activePromoAudience === 'resident';
+
+    document.getElementById('promoAudNonRes')?.classList.toggle('active', !isRes);
+    document.getElementById('promoAudRes')?.classList.toggle('active', isRes);
+
+    const lens = document.getElementById('promoAudienceLens');
+    if (lens) {
+        lens.style.transform = customX !== null
+            ? `translate3d(${customX}px, 0, 0) scale(1.05, 1.13)`
+            : `translate3d(${isRes ? 100 : 0}%, 0, 0) scale(1)`;
+    }
+    renderPromoScreen();
+}
+
 function setPromoVariant(variant, customX = null) {
     activePromoVariant = Number(variant) === 4000 ? 4000 : 2000;
-    const data = PROMO_VARIANTS[activePromoVariant];
     const is4000 = activePromoVariant === 4000;
 
     document.getElementById('promoVar2000')?.classList.toggle('active', !is4000);
@@ -5532,87 +5844,85 @@ function setPromoVariant(variant, customX = null) {
             ? `translate3d(${customX}px, 0, 0) scale(1.05, 1.13)`
             : `translate3d(${is4000 ? 100 : 0}%, 0, 0) scale(1)`;
     }
-
-    const minEl = document.getElementById('promoMinTitle');
-    if (minEl) minEl.textContent = data.minutes;
-
-    const famRow = document.getElementById('promoFamilyRow');
-    if (famRow) famRow.style.display = data.showFamily ? 'flex' : 'none';
-
-    const langGrid = document.getElementById('promoLangGrid');
-    if (langGrid) {
-        langGrid.innerHTML = data.langs.map(l => `
-            <div class="promo-lang-box">
-                <div class="promo-lang-head"><span>${l.code}</span> ${l.head}</div>
-                <ul>${l.items.map(item => `<li>${item}</li>`).join('')}</ul>
-            </div>
-        `).join('');
-    }
+    renderPromoScreen();
 }
 
-(function initPromoVariantDrag() {
-    const seg = document.getElementById('promoVariantSeg');
-    const lens = document.getElementById('promoVariantLens');
-    if (!seg || !lens) return;
-    const values = [2000, 4000];
-    let tracking = false, dragging = false, pid = null, startX = 0;
+(function initPromoSwitchesDrag() {
+    function bindTwoWayDrag(segId, values, getActive, onSelect) {
+        const seg = document.getElementById(segId);
+        if (!seg) return;
+        let tracking = false, dragging = false, pid = null, startX = 0;
 
-    seg.addEventListener('pointerdown', e => {
-        if (e.button !== undefined && e.button !== 0) return;
-        tracking = true;
-        dragging = false;
-        pid = e.pointerId;
-        startX = e.clientX;
-    });
+        seg.addEventListener('pointerdown', e => {
+            if (e.button !== undefined && e.button !== 0) return;
+            tracking = true; dragging = false; pid = e.pointerId; startX = e.clientX;
+        });
 
-    seg.addEventListener('pointermove', e => {
-        if (!tracking || e.pointerId !== pid) return;
-        if (!dragging) {
-            if (Math.abs(e.clientX - startX) < 5) return;
-            dragging = true;
-            seg.setPointerCapture?.(pid);
-            seg.classList.add('is-dragging');
-            try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
-        }
-        const r = seg.getBoundingClientRect();
-        const innerW = r.width - 8;
-        const lensW = innerW / 2;
-        const rawX = Math.max(0, Math.min(innerW - lensW, e.clientX - r.left - 4 - lensW / 2));
-        const nearestIdx = Math.min(1, Math.max(0, Math.round(rawX / lensW)));
-        if (values[nearestIdx] !== activePromoVariant) {
-            try { if (navigator.vibrate) navigator.vibrate(6); } catch (_) {}
-        }
-        setPromoVariant(values[nearestIdx], rawX);
-    });
-
-    function endDrag(e) {
-        if (!tracking || e.pointerId !== pid) return;
-        if (!dragging) {
+        seg.addEventListener('pointermove', e => {
+            if (!tracking || e.pointerId !== pid) return;
+            if (!dragging) {
+                if (Math.abs(e.clientX - startX) < 5) return;
+                dragging = true;
+                seg.setPointerCapture?.(pid);
+                seg.classList.add('is-dragging');
+                try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
+            }
             const r = seg.getBoundingClientRect();
-            const clickedIdx = (e.clientX - r.left) > (r.width / 2) ? 1 : 0;
-            setPromoVariant(values[clickedIdx], null);
-        } else {
-            seg.classList.remove('is-dragging');
-            setPromoVariant(activePromoVariant, null);
+            const innerW = r.width - 8;
+            const lensW = innerW / 2;
+            const rawX = Math.max(0, Math.min(innerW - lensW, e.clientX - r.left - 4 - lensW / 2));
+            const nearestIdx = Math.min(1, Math.max(0, Math.round(rawX / lensW)));
+            if (values[nearestIdx] !== getActive()) {
+                try { if (navigator.vibrate) navigator.vibrate(6); } catch (_) {}
+            }
+            onSelect(values[nearestIdx], rawX);
+        });
+
+                function endDrag(e) {
+            if (!tracking || e.pointerId !== pid) return;
+            if (dragging) {
+                seg.classList.remove('is-dragging');
+                onSelect(getActive(), null);
+            }
+            tracking = false; dragging = false; pid = null;
         }
-        tracking = false;
-        dragging = false;
-        pid = null;
+
+        seg.addEventListener('pointerup', endDrag);
+        seg.addEventListener('pointercancel', endDrag);
     }
 
-    seg.addEventListener('pointerup', endDrag);
-    seg.addEventListener('pointercancel', endDrag);
+    bindTwoWayDrag('promoAudienceSeg', ['nonresident', 'resident'], () => activePromoAudience, setPromoAudience);
+    bindTwoWayDrag('promoVariantSeg', [2000, 4000], () => activePromoVariant, setPromoVariant);
 })();
 
+
 /* Ручное скрытие/показ панели навигации на вкладке «Реклама» (кнопкой в шапке или свайпом вверх по панели) */
+let isPromoClientMode = false;
+const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_CLOSED_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
 function togglePromoNav(forceHide = null) {
     const nav = document.querySelector('.bottom-nav');
     const btn = document.getElementById('promoNavToggleBtn');
-    if (!nav) return;
-    const nextHide = forceHide !== null ? forceHide : !nav.classList.contains('nav-hidden');
-    nav.classList.remove('is-dragging');
-    nav.classList.toggle('nav-hidden', nextHide);
-    if (btn) btn.classList.toggle('is-hidden-state', nextHide);
+    const promoPage = document.getElementById('page-promo');
+    const variants = document.getElementById('promoVariantSpoiler');
+
+    isPromoClientMode = forceHide !== null ? Boolean(forceHide) : !isPromoClientMode;
+
+    if (nav) {
+        nav.classList.remove('is-dragging');
+        nav.classList.toggle('nav-hidden', isPromoClientMode);
+    }
+    if (promoPage) {
+        promoPage.classList.toggle('promo-client-mode', isPromoClientMode);
+    }
+    if (variants && isPromoClientMode) {
+        variants.removeAttribute('open');
+    }
+    if (btn) {
+        btn.classList.toggle('is-hidden-state', isPromoClientMode);
+        btn.innerHTML = isPromoClientMode ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+    }
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
 }
 
@@ -5817,4 +6127,5 @@ function onToggleClassicTheme(enabled) {
     const chk = document.getElementById('settingClassicTheme');
     if (chk) chk.checked = isClassic;
     if (isClassic) setClassicThemeState(true);
-})();</script></html>
+})();
+</script></html>
